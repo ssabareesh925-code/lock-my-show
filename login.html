@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Account | LOCK MY SHOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d7b36a;--light:#f4d99b}
+body{min-height:100vh;background:#080808;color:white;font-family:'DM Sans',sans-serif}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.logo{font-family:'Cinzel',serif;color:var(--light);font-size:21px;font-weight:800;text-decoration:none}
+nav{display:flex;gap:25px}
+nav a{font-size:10px;color:#aaa;text-decoration:none}
+nav a:hover{color:var(--gold)}
+main{min-height:calc(100vh - 145px);display:grid;grid-template-columns:1fr 1fr}
+.visual{position:relative;overflow:hidden;min-height:650px;background:linear-gradient(0deg,#080808 0%,#08080833 70%),linear-gradient(120deg,#392314,#100d0a 65%,#080808);display:flex;flex-direction:column;justify-content:flex-end;padding:8%}
+.visual:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 65px,#ffffff06 66px 67px);pointer-events:none}
+.visual:after{content:"";position:absolute;width:350px;height:350px;border:1px solid #d7b36a30;border-radius:50%;top:14%;left:20%;box-shadow:0 0 0 35px #d7b36a08,0 0 0 70px #d7b36a05}
+.visual-content{position:relative;z-index:1}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);margin-bottom:17px}
+.visual h1{font-family:'Cinzel',serif;font-size:clamp(35px,5vw,65px);line-height:1.18;color:var(--light);max-width:500px}
+.visual p{font-size:12px;color:#c1b7a7;margin-top:20px;line-height:1.9;max-width:370px}
+.account-area{display:flex;align-items:center;justify-content:center;padding:40px 8%}
+.account-box{width:100%;max-width:420px}
+.account-box h2{font-family:'Cinzel',serif;font-size:27px;color:var(--light);margin-bottom:9px}
+.subtitle{font-size:11px;color:#999;margin-bottom:32px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #333;margin-bottom:28px}
+.tab{background:none;border:0;color:#777;padding:13px;cursor:pointer;font-size:10px;letter-spacing:1px}
+.tab.active{color:var(--light);border-bottom:2px solid var(--gold)}
+.field{margin-bottom:19px}
+label{display:block;font-size:10px;letter-spacing:1px;color:#aaa;margin-bottom:8px}
+input{width:100%;padding:14px;background:#111;border:1px solid #333;color:white;outline:none;font:12px 'DM Sans',sans-serif}
+input:focus{border-color:var(--gold)}
+.password-wrap{display:flex;position:relative}
+.password-wrap input{padding-right:65px}
+.toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--gold);font-size:9px;cursor:pointer}
+.submit{width:100%;padding:16px;background:linear-gradient(120deg,#f4d99b,#b88b43);border:0;color:#090909;font-weight:800;font-size:10px;letter-spacing:2px;cursor:pointer;margin-top:10px}
+.submit:hover{filter:brightness(1.1)}
+.message{font-size:11px;margin-top:17px;line-height:1.7;min-height:20px}
+.message.error{color:#ed9999}
+.message.success{color:#9bc69a}
+.small{font-size:9px;color:#777;line-height:1.8;margin-top:22px}
+.account-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.account-actions a,.account-actions button{padding:12px 16px;background:transparent;border:1px solid #8b713e;color:var(--light);font-size:9px;letter-spacing:1px;text-decoration:none;cursor:pointer}
+footer{height:70px;border-top:1px solid #ffffff18;display:flex;align-items:center;justify-content:space-between;padding:0 7%;font-size:10px;color:#777}
+@media(max-width:800px){
+main{grid-template-columns:1fr}
+.visual{min-height:290px;padding:35px 7%}
+.visual:after{width:180px;height:180px;top:5%;left:50%}
+.account-area{padding:50px 7%}
+}
+@media(max-width:500px){
+header{padding:15px 5%}.logo{font-size:17px}nav{gap:12px}nav a{font-size:9px}
+footer{padding:0 5%;font-size:8px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">LOCK MY SHOW</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="movies.html">MOVIES</a>
+<a href="theatres.html">THEATRES</a>
+<a href="my-bookings.html">MY BOOKINGS</a>
+</nav>
+</header>
+
+<main>
+
+<section class="visual">
+<div class="visual-content">
+<div class="eyebrow">✦ THE CINEMA EXPERIENCE</div>
+<h1>EVERY GREAT STORY STARTS HERE.</h1>
+<p>Your personal cinema destination. Discover movies, reserve your favourite seats and make every screening memorable.</p>
+</div>
+</section>
+
+<section class="account-area">
+<div class="account-box">
+
+<h2 id="heading">WELCOME BACK.</h2>
+<p class="subtitle" id="subtitle">Sign in to continue your cinema experience.</p>
+
+<div class="tabs">
+<button class="tab active" id="loginTab" type="button">SIGN IN</button>
+<button class="tab" id="registerTab" type="button">CREATE ACCOUNT</button>
+</div>
+
+<form id="accountForm">
+
+<div class="field" id="nameField" hidden>
+<label for="name">FULL NAME</label>
+<input id="name" type="text" autocomplete="name" minlength="2" placeholder="Your full name">
+</div>
+
+<div class="field">
+<label for="email">EMAIL ADDRESS</label>
+<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+</div>
+
+<div class="field">
+<label for="password">PASSWORD</label>
+<div class="password-wrap">
+<input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Enter your password" required>
+<button class="toggle" type="button" id="togglePassword">SHOW</button>
+</div>
+</div>
+
+<button class="submit" id="submitButton" type="submit">SIGN IN →</button>
+</form>
+
+<div class="message" id="message" role="status" aria-live="polite"></div>
+
+<p class="small">DEMO ACCOUNT SYSTEM · Account information is stored only in this browser. This demonstration is not a secure production authentication service.</p>
+
+<div id="signedInActions" class="account-actions" hidden>
+<a href="movies.html">EXPLORE MOVIES</a>
+<a href="my-bookings.html">MY BOOKINGS</a>
+<button type="button" id="logoutButton">SIGN OUT</button>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<span style="font-family:Cinzel,serif;color:#f4d99b">LOCK MY SHOW</span>
+<span>YOUR GATEWAY TO THE BIG SCREEN.</span>
+<span>© 2026</span>
+</footer>
+
+<script>
+const form=document.getElementById('accountForm');
+const loginTab=document.getElementById('loginTab');
+const registerTab=document.getElementById('registerTab');
+const nameField=document.getElementById('nameField');
+const nameInput=document.getElementById('name');
+const emailInput=document.getElementById('email');
+const passwordInput=document.getElementById('password');
+const message=document.getElementById('message');
+const signedInActions=document.getElementById('signedInActions');
+
+let mode='login';
+
+function readAccounts(){
+try{
+const data=JSON.parse(localStorage.getItem('lmsAccounts')||'[]');
+return Array.isArray(data)?data:[];
+}catch(error){
+return [];
+}
+}
+
+function setMessage(text,type){
+message.textContent=text;
+message.className='message '+type;
+}
+
+function setMode(nextMode){
+mode=nextMode;
+
+loginTab.classList.toggle('active',mode==='login');
+registerTab.classList.toggle('active',mode==='register');
+
+nameField.hidden=mode!=='register';
+nameInput.required=mode==='register';
+
+document.getElementById('heading').textContent=
+mode==='login'?'WELCOME BACK.':'JOIN THE EXPERIENCE.';
+
+document.getElementById('subtitle').textContent=
+mode==='login'
+?'Sign in to continue your cinema experience.'
+:'Create your account and enter the world of cinema.';
+
+document.getElementById('submitButton').textContent=
+mode==='login'?'SIGN IN →':'CREATE ACCOUNT →';
+
+passwordInput.autocomplete=mode==='login'?'current-password':'new-password';
+setMessage('','');
+}
+
+loginTab.addEventListener('click',()=>setMode('login'));
+registerTab.addEventListener('click',()=>setMode('register'));
+
+document.getElementById('togglePassword').addEventListener('click',()=>{
+const show=passwordInput.type==='password';
+passwordInput.type=show?'text':'password';
+document.getElementById('togglePassword').textContent=show?'HIDE':'SHOW';
+});
+
+function showSignedIn(account){
+form.hidden=true;
+document.querySelector('.tabs').hidden=true;
+signedInActions.hidden=false;
+
+document.getElementById('heading').textContent='WELCOME, '+account.name.split(' ')[0].toUpperCase()+'.';
+document.getElementById('subtitle').textContent=account.email;
+setMessage('You are signed in on this browser.','success');
+}
+
+form.addEventListener('submit',event=>{
+event.preventDefault();
+
+const email=emailInput.value.trim().toLowerCase();
+const password=passwordInput.value;
+
+if(mode==='register'){
+const name=nameInput.value.trim();
+
+if(name.length<2){
+setMessage('Please enter your full name.','error');
+return;
+}
+
+const accounts=readAccounts();
+
+if(accounts.some(a=>a.email===email)){
+setMessage('An account with this email already exists. Please sign in.','error');
+return;
+}
+
+if(password.length<6){
+setMessage('Password must contain at least 6 characters.','error');
+return;
+}
+
+const account={name,email,password,createdAt:new Date().toISOString()};
+
+try{
+accounts.push(account);
+localStorage.setItem('lmsAccounts',JSON.stringify(accounts));
+localStorage.setItem('lmsCurrentUser',JSON.stringify({name,email}));
+showSignedIn(account);
+}catch(error){
+setMessage('Unable to save your account in browser storage.','error');
+}
+}else{
+const account=readAccounts().find(a=>a.email===email&&a.password===password);
+
+if(!account){
+setMessage('Incorrect email or password. Try again or create an account.','error');
+return;
+}
+
+localStorage.setItem('lmsCurrentUser',JSON.stringify({
+name:account.name,
+email:account.email
+}));
+
+showSignedIn(account);
+}
+});
+
+document.getElementById('logoutButton').addEventListener('click',()=>{
+localStorage.removeItem('lmsCurrentUser');
+
+form.hidden=false;
+document.querySelector('.tabs').hidden=false;
+signedInActions.hidden=true;
+
+form.reset();
+setMode('login');
+document.getElementById('heading').textContent='SIGNED OUT.';
+document.getElementById('subtitle').textContent='You have signed out of this browser session.';
+});
+
+try{
+const current=JSON.parse(localStorage.getItem('lmsCurrentUser')||'null');
+if(current&&current.name&&current.email){
+showSignedIn(current);
+}
+}catch(error){
+localStorage.removeItem('lmsCurrentUser');
+}
+</script>
+
+</body>
+</html>
