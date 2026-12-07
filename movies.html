@@ -3,160 +3,133 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>Movies | LOCK MY SHOW</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#090909;--panel:#141414;--gold:#d6b36a;--cream:#f5e4bd;--muted:#999}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:#fff;font-family:'DM Sans',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d7b36a;--gold2:#f4d99b;--black:#080808}
+body{background:var(--black);color:white;font-family:'DM Sans',sans-serif}
 a{text-decoration:none;color:inherit}
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#090909;border-bottom:1px solid #292929;position:sticky;top:0;z-index:20}
-.logo{font-family:Cinzel,serif;font-size:21px;font-weight:800;color:var(--cream);letter-spacing:1px}
-nav{display:flex;gap:27px}
-nav a{font-size:11px;color:#aaa;letter-spacing:1px}
-nav a:hover,nav .active{color:var(--gold)}
-.sign{border:1px solid var(--gold);padding:10px 17px;color:var(--cream);font-size:10px}
-.hero{padding:78px 7% 65px;background:linear-gradient(100deg,#090909 10%,#241a10 100%);border-bottom:1px solid #332819}
-.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;margin-bottom:18px}
-h1{font-family:Cinzel,serif;font-size:clamp(38px,6vw,68px);color:var(--cream);letter-spacing:1px}
-.hero p{font-size:13px;color:#aaa;margin-top:15px}
-main{padding:45px 7% 85px}
-.section-title{font-family:Cinzel,serif;font-size:25px;color:var(--cream)}
-.sub{color:#999;font-size:12px;margin-top:9px;line-height:1.7}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:23px}
-.count{font-size:11px;color:var(--gold)}
-.controls{display:grid;grid-template-columns:2fr repeat(5,minmax(110px,1fr));gap:9px;margin:25px 0}
-.controls input,.controls select{width:100%;padding:13px 11px;background:#151515;border:1px solid #383838;color:#eee;font:12px 'DM Sans';outline:none}
-.controls input:focus,.controls select:focus{border-color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px}
-.card{background:#131313;border:1px solid #292929;overflow:hidden;transition:.25s}
-.card:hover{transform:translateY(-5px);border-color:#a9874c}
-.poster{height:300px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 25%,#68512f,#251d14 55%,#090909);display:flex;align-items:end;padding:16px}
-.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.card:hover .poster img{transform:scale(1.04)}
-.poster:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#000d);pointer-events:none}
-.poster-fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;font-family:Cinzel,serif;font-size:23px;color:#f5dfad;background:radial-gradient(circle,#564126,#15110c 70%)}
-.tag{position:absolute;z-index:2;top:12px;left:12px;background:var(--gold);color:#090909;padding:6px 9px;font-size:9px;font-weight:800;letter-spacing:1px}
-.poster-name{position:relative;z-index:2;font-family:Cinzel,serif;color:#fff;font-size:19px;text-shadow:0 2px 12px #000}
-.info{padding:15px}
-.info h3{font-size:14px;margin-bottom:8px}
-.meta{font-size:10px;color:#aaa;line-height:1.8;min-height:42px}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
-.actions a,.actions button{padding:9px 10px;font-size:9px;font-weight:800;letter-spacing:.5px;cursor:pointer}
-.detail{background:transparent;border:1px solid var(--gold);color:var(--cream)}
-.trailer{background:var(--gold);border:1px solid var(--gold);color:#090909}
-.book{background:#29231a;border:1px solid #66502d;color:var(--cream)}
-.save{background:#191919;border:1px solid #444;color:#ccc}
-.empty{grid-column:1/-1;text-align:center;padding:55px 15px;border:1px dashed #444;color:#aaa;font-size:12px}
-.classics{border-top:1px solid #292929;margin-top:65px;padding-top:45px}
-.classic-controls{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin:20px 0}
-.classic-controls input{background:#151515;border:1px solid #383838;padding:12px;color:#fff;width:min(330px,100%)}
-.filters{display:flex;gap:7px;flex-wrap:wrap}
-.filter{background:#151515;border:1px solid #383838;color:#aaa;padding:9px 13px;font-size:9px;cursor:pointer}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#090909;border-bottom:1px solid #ffffff15;position:sticky;top:0;z-index:10}
+.logo{font-family:'Cinzel',serif;font-weight:800;color:var(--gold2);font-size:22px}
+nav{display:flex;gap:28px}
+nav a{font-size:11px;color:#aaa}
+nav a:hover,nav a.active{color:var(--gold)}
+.sign{border:1px solid var(--gold);padding:11px 20px;color:var(--gold2);font-size:11px}
+.hero{padding:75px 7% 55px;background:linear-gradient(90deg,#090909,#21170e)}
+.eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);margin-bottom:20px}
+h1{font-family:'Cinzel',serif;font-size:clamp(36px,6vw,65px);color:var(--gold2)}
+.hero p{color:#aaa;font-size:13px;margin-top:15px}
+main{padding:45px 7% 80px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:30px}
+.search{background:#141414;border:1px solid #333;color:white;padding:14px 18px;width:min(100%,350px);outline:none}
+.search:focus{border-color:var(--gold)}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+.filter{background:#151515;border:1px solid #333;color:#aaa;padding:10px 16px;font-size:10px;cursor:pointer}
 .filter.active,.filter:hover{background:var(--gold);color:#090909;border-color:var(--gold)}
-.modal{display:none;position:fixed;inset:0;background:#000d;z-index:50;align-items:center;justify-content:center;padding:20px}
-.modal.open{display:flex}
-.modal-inner{position:relative;width:min(600px,100%);max-height:85vh;overflow:auto;background:#141414;border:1px solid #947445;padding:30px}
-.modal-inner h2{font-family:Cinzel,serif;color:var(--cream);font-size:26px;margin-bottom:17px}
-.modal-inner p{font-size:13px;color:#bbb;line-height:1.8;margin:9px 0}
-.close{position:absolute;right:15px;top:10px;background:none;border:0;color:#fff;font-size:27px;cursor:pointer}
-footer{border-top:1px solid #292929;padding:27px 7%;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#777;font-size:10px}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.controls{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:650px){header{height:auto;padding:18px 5%;flex-wrap:wrap;gap:15px}nav{width:100%;overflow-x:auto;gap:19px}.hero{padding:55px 5%}main{padding:35px 5%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poster{height:245px}.controls{grid-template-columns:1fr 1fr}}
-@media(max-width:390px){.grid{grid-template-columns:1fr}.poster{height:330px}.controls{grid-template-columns:1fr}}
+.heading{font-family:'Cinzel',serif;font-size:23px;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px}
+.card{background:#121212;border:1px solid #ffffff13;overflow:hidden;transition:.3s}
+.card:hover{transform:translateY(-7px);border-color:#d7b36a77}
+.poster{height:310px;background:#222 center/cover;position:relative}
+.poster:after{content:'';position:absolute;inset:55% 0 0;background:linear-gradient(transparent,#000a)}
+.tag{position:absolute;top:13px;left:13px;background:#d7b36a;color:#080808;padding:6px 10px;font-size:9px;font-weight:800;z-index:2}
+.info{padding:17px}
+.info h3{font-size:14px;margin-bottom:9px}
+.meta{font-size:10px;color:#999;line-height:1.8}
+.bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
+.rating{color:var(--gold2);font-size:11px}
+.book{border:1px solid var(--gold);color:var(--gold2);padding:9px 13px;font-size:10px}
+.book:hover{background:var(--gold);color:#000}
+.empty{display:none;text-align:center;padding:70px 10px;color:#aaa;grid-column:1/-1}
+footer{padding:30px 7%;border-top:1px solid #ffffff15;color:#777;font-size:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){header{height:auto;padding:20px 5%;flex-wrap:wrap;gap:15px}nav{width:100%;overflow-x:auto;gap:18px}.grid{grid-template-columns:repeat(2,1fr)}main{padding:35px 5%}.poster{height:240px}.hero{padding:55px 5%}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}.poster{height:340px}}
 </style>
 </head>
+
 <body>
+
 <header>
-<a class="logo" href="index.html">LOCK MY SHOW</a>
+<a href="index.html" class="logo">LOCK MY SHOW</a>
 <nav>
 <a href="index.html">HOME</a>
 <a href="movies.html" class="active">MOVIES</a>
 <a href="theatres.html">THEATRES</a>
 <a href="my-bookings.html">MY BOOKINGS</a>
 </nav>
-<a class="sign" href="login.html">SIGN IN</a>
+<a href="login.html" class="sign">SIGN IN</a>
 </header>
 
 <section class="hero">
 <div class="eyebrow">✦ THE WORLD OF CINEMA</div>
 <h1>DISCOVER STORIES.</h1>
-<p>From the biggest blockbusters to unforgettable regional cinema. Your next movie night starts here.</p>
+<p>Explore unforgettable stories, legendary performances and extraordinary cinema.</p>
 </section>
 
 <main>
-<section>
-<div class="section-head">
-<div>
-<div class="eyebrow">✦ THE NEXT CHAPTER</div>
-<h2 class="section-title">2026 — 2027 RELEASES</h2>
-<p class="sub">Explore upcoming cinema from India and around the world.</p>
-</div>
-<div class="count" id="count">MOVIES</div>
-</div>
-
-<div class="controls">
-<input id="search" type="search" placeholder="Search movies, actors or genres…">
-<select id="industry">
-<option value="all">All industries</option>
-<option>Bollywood</option><option>Kollywood</option>
-<option>Tollywood</option><option>Mollywood</option>
-<option>Sandalwood</option><option>Hollywood</option>
-<option>International</option>
-</select>
-<select id="language">
-<option value="all">All languages</option>
-<option>Tamil</option><option>Telugu</option>
-<option>Malayalam</option><option>Kannada</option>
-<option>Hindi</option><option>English</option>
-</select>
-<select id="year">
-<option value="all">2026 + 2027</option>
-<option value="2026">2026</option><option value="2027">2027</option>
-</select>
-<select id="status">
-<option value="all">All releases</option>
-<option>Released</option><option>Upcoming</option>
-</select>
-<select id="genre">
-<option value="all">All genres</option>
-<option>Action</option><option>Drama</option>
-<option>Comedy</option><option>Thriller</option>
-<option>Sci-Fi</option><option>Animation</option>
-<option>Adventure</option><option>Fantasy</option>
-</select>
-</div>
-<div class="grid" id="newGrid"></div>
-</section>
-
-<section class="classics">
-<div class="eyebrow">✦ THE TIMELESS COLLECTION</div>
-<h2 class="section-title">CINEMA THAT STAYS WITH YOU.</h2>
-<p class="sub">A collection of popular films from across the years.</p>
-<div class="classic-controls">
-<input id="classicSearch" type="search" placeholder="Search classic movies…">
+<div class="toolbar">
+<input id="search" class="search" type="search" placeholder="Search movies, genres...">
 <div class="filters">
 <button class="filter active" data-genre="all">ALL</button>
+<button class="filter" data-genre="action">ACTION</button>
 <button class="filter" data-genre="drama">DRAMA</button>
 <button class="filter" data-genre="scifi">SCI-FI</button>
-<button class="filter" data-genre="action">ACTION</button>
 <button class="filter" data-genre="animation">ANIMATION</button>
 </div>
 </div>
-<div class="grid" id="classicGrid"></div>
-</section>
-</main>
 
-<div class="modal" id="modal">
-<div class="modal-inner">
-<button class="close" id="close">×</button>
-<h2 id="modalTitle"></h2>
-<div id="modalBody"></div>
-<div class="actions" id="modalActions"></div>
+<h2 class="heading">NOW SHOWING</h2>
+
+<div class="grid" id="movieGrid">
+
+<div class="card" data-name="oppenheimer" data-genre="drama">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg')"><span class="tag">FEATURED</span></div>
+<div class="info"><h3>Oppenheimer</h3><p class="meta">Drama · Thriller · 2023</p><div class="bottom"><span class="rating">★ 8.3 / 10</span><a href="movie-details.html?movie=oppenheimer" class="book">DETAILS ↗</a></div></div>
 </div>
+
+<div class="card" data-name="dune part two" data-genre="scifi">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg')"></div>
+<div class="info"><h3>Dune: Part Two</h3><p class="meta">Sci-Fi · Adventure · 2024</p><div class="bottom"><span class="rating">★ 8.5 / 10</span><a href="movie-details.html?movie=dune" class="book">DETAILS ↗</a></div></div>
 </div>
+
+<div class="card" data-name="deadpool wolverine" data-genre="action">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg')"></div>
+<div class="info"><h3>Deadpool & Wolverine</h3><p class="meta">Action · Comedy · 2024</p><div class="bottom"><span class="rating">★ 7.6 / 10</span><a href="movie-details.html?movie=deadpool" class="book">DETAILS ↗</a></div></div>
+</div>
+
+<div class="card" data-name="spider man across the spider verse" data-genre="animation">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg')"></div>
+<div class="info"><h3>Spider-Man: Across the Spider-Verse</h3><p class="meta">Animation · Action · 2023</p><div class="bottom"><span class="rating">★ 8.6 / 10</span><a href="movie-details.html?movie=spiderman" class="book">DETAILS ↗</a></div></div>
+</div>
+
+<div class="card" data-name="interstellar" data-genre="scifi">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg')"></div>
+<div class="info"><h3>Interstellar</h3><p class="meta">Sci-Fi · Drama · 2014</p><div class="bottom"><span class="rating">★ 8.7 / 10</span><a href="movie-details.html?movie=interstellar" class="book">DETAILS ↗</a></div></div>
+</div>
+
+<div class="card" data-name="avengers endgame" data-genre="action">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg')"></div>
+<div class="info"><h3>Avengers: Endgame</h3><p class="meta">Action · Adventure · 2019</p><div class="bottom"><span class="rating">★ 8.4 / 10</span><a href="movie-details.html?movie=avengers" class="book">DETAILS ↗</a></div></div>
+</div>
+
+<div class="card" data-name="the batman" data-genre="action">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg')"></div>
+<div class="info"><h3>The Batman</h3><p class="meta">Action · Crime · 2022</p><div class="bottom"><span class="rating">★ 7.8 / 10</span><a href="movie-details.html?movie=batman" class="book">DETAILS ↗</a></div></div>
+</div>
+
+<div class="card" data-name="inside out 2" data-genre="animation">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg')"></div>
+<div class="info"><h3>Inside Out 2</h3><p class="meta">Animation · Comedy · 2024</p><div class="bottom"><span class="rating">★ 7.6 / 10</span><a href="movie-details.html?movie=insideout" class="book">DETAILS ↗</a></div></div>
+</div>
+
+<div class="empty" id="empty">NO MATCHING MOVIES FOUND.</div>
+</div>
+</main>
 
 <footer>
 <span>LOCK MY SHOW</span>
@@ -165,128 +138,35 @@ footer{border-top:1px solid #292929;padding:27px 7%;display:flex;justify-content
 </footer>
 
 <script>
-/* Static movie data. No API keys, no API requests, no poster-fetching service. */
-const upcoming=[
-{id:"avengers-doomsday",title:"Avengers: Doomsday",year:2026,language:"English",industry:"Hollywood",genre:"Action · Sci-Fi",status:"Upcoming",date:"18 December 2026",cast:"Robert Downey Jr., Chris Evans, Chris Hemsworth, Pedro Pascal",director:"Anthony Russo and Joe Russo",poster:"https://image.tmdb.org/t/p/w500/4c5yUNcaff4W4aPrkXE6zrYzH9M.jpg",overview:"The next major Avengers adventure."},
-{id:"dune-part-three",title:"Dune: Part Three",year:2026,language:"English",industry:"Hollywood",genre:"Sci-Fi · Adventure",status:"Upcoming",date:"18 December 2026",cast:"Timothée Chalamet, Zendaya, Robert Pattinson",director:"Denis Villeneuve",poster:"",overview:"The next chapter in the Dune saga."},
-{id:"king",title:"King",year:2026,language:"Hindi",industry:"Bollywood",genre:"Action · Thriller",status:"Upcoming",date:"24 December 2026",cast:"Shah Rukh Khan, Suhana Khan, Abhishek Bachchan",director:"Siddharth Anand",poster:"",overview:"An upcoming Hindi action thriller."},
-{id:"jumanji",title:"Jumanji: Open World",year:2026,language:"English",industry:"Hollywood",genre:"Adventure · Comedy",status:"Upcoming",date:"25 December 2026",cast:"Dwayne Johnson, Kevin Hart, Jack Black",director:"Jake Kasdan",poster:"",overview:"A new adventure in the Jumanji universe."},
-{id:"golmaal5",title:"Golmaal 5",year:2027,language:"Hindi",industry:"Bollywood",genre:"Comedy",status:"Upcoming",date:"2027 · Date TBA",cast:"Ajay Devgn and ensemble",director:"Rohit Shetty",poster:"",overview:"The next chapter in the Golmaal comedy series."},
-{id:"love-war",title:"Love & War",year:2027,language:"Hindi",industry:"Bollywood",genre:"Drama · Romance",status:"Upcoming",date:"2027 · Date TBA",cast:"Ranbir Kapoor, Alia Bhatt, Vicky Kaushal",director:"Sanjay Leela Bhansali",poster:"",overview:"An upcoming romantic drama."},
-{id:"ice-age",title:"Ice Age: Boiling Point",year:2027,language:"English",industry:"Hollywood",genre:"Animation · Adventure",status:"Upcoming",date:"2027 · Date TBA",cast:"Ray Romano, Denis Leary, John Leguizamo",director:"John C. Donkin",poster:"",overview:"The Ice Age gang returns."},
-{id:"narnia",title:"Narnia: The Magician's Nephew",year:2027,language:"English",industry:"Hollywood",genre:"Fantasy · Adventure",status:"Upcoming",date:"2027 · Date TBA",cast:"Cast to be announced",director:"Greta Gerwig",poster:"",overview:"A new journey into the world of Narnia."},
-{id:"fauzi",title:"Fauzi",year:2027,language:"Telugu",industry:"Tollywood",genre:"Action · Drama",status:"Upcoming",date:"2027 · Date TBA",cast:"Prabhas",director:"Hanu Raghavapudi",poster:"",overview:"An upcoming period action film."},
-{id:"varanasi",title:"Varanasi",year:2027,language:"Telugu",industry:"Tollywood",genre:"Adventure · Drama",status:"Upcoming",date:"2027 · Date TBA",cast:"To be announced",director:"S. S. Rajamouli",poster:"",overview:"An upcoming large-scale Telugu film."},
-{id:"spirit",title:"Spirit",year:2027,language:"Telugu",industry:"Tollywood",genre:"Action · Thriller",status:"Upcoming",date:"2027 · Date TBA",cast:"Prabhas",director:"Sandeep Reddy Vanga",poster:"",overview:"An upcoming action thriller."},
-{id:"starfighter",title:"Star Wars: Starfighter",year:2027,language:"English",industry:"Hollywood",genre:"Sci-Fi · Adventure",status:"Upcoming",date:"2027 · Date TBA",cast:"Ryan Gosling",director:"Shawn Levy",poster:"",overview:"A new standalone Star Wars adventure."},
-{id:"spiderverse",title:"Spider-Man: Beyond the Spider-Verse",year:2027,language:"English",industry:"Hollywood",genre:"Animation · Action",status:"Upcoming",date:"2027 · Date TBA",cast:"Shameik Moore, Hailee Steinfeld",director:"To be announced",poster:"",overview:"The next chapter of the Spider-Verse story."},
-{id:"shrek5",title:"Shrek 5",year:2027,language:"English",industry:"Hollywood",genre:"Animation · Comedy",status:"Upcoming",date:"2027 · Date TBA",cast:"Mike Myers, Eddie Murphy, Cameron Diaz",director:"To be announced",poster:"",overview:"Shrek returns for another animated adventure."}
-];
+const search=document.getElementById('search');
+const cards=[...document.querySelectorAll('.card')];
+const filters=[...document.querySelectorAll('.filter')];
+const empty=document.getElementById('empty');
+let genre='all';
 
-const classics=[
-["Oppenheimer","2023","Drama · Thriller","drama","ptpr0kGAckfQkJeJIt8st5dglvd.jpg"],
-["Interstellar","2014","Sci-Fi · Drama","scifi","gEU2QniE6E77NI6lCU6MxlNBvIx.jpg"],
-["Dune: Part Two","2024","Sci-Fi · Adventure","scifi","1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg"],
-["Deadpool & Wolverine","2024","Action · Comedy","action","8cdWjvZQUExUUTzyp4t6EDMubfO.jpg"],
-["Avengers: Endgame","2019","Action · Adventure","action","or06FN3Dka5tukK1e9sl16pB3iy.jpg"],
-["The Batman","2022","Action · Crime","action","74xTEgt7R36Fpooo50r9T25onhq.jpg"],
-["Spider-Man: Across the Spider-Verse","2023","Animation · Action","animation","8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg"],
-["Inside Out 2","2024","Animation · Comedy","animation","vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg"],
-["Joker","2019","Drama · Thriller","drama","udDclJoHjfjb8Ekgsd4FDteOkCU.jpg"],
-["Top Gun: Maverick","2022","Action · Drama","action","62HCnUTziyWcpDaBO2i1DX17ljH.jpg"],
-["Avatar: The Way of Water","2022","Sci-Fi · Adventure","scifi","t6HIqrRAclMCA60NsSmeqe9RmNV.jpg"],
-["The Super Mario Bros. Movie","2023","Animation · Adventure","animation","qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg"]
-];
-
-const $=id=>document.getElementById(id);
-const watchKey="lmsMovieWatchlist";
-let watchlist=JSON.parse(localStorage.getItem(watchKey)||"[]");
-
-function posterUrl(file){return file?"https://image.tmdb.org/t/p/w500/"+file:""}
-function trailerUrl(title){return "https://www.youtube.com/results?search_query="+encodeURIComponent(title+" official trailer")}
-function bookUrl(f){return "theatres.html?movie="+encodeURIComponent(f.id)+"&title="+encodeURIComponent(f.title)}
-function posterMarkup(f){
-let url=f.poster||"";
-return `<div class="poster">${url?`<img src="${url}" alt="${f.title} poster" loading="lazy" onerror="this.remove()">`:""}<div class="poster-fallback">${f.title}</div><span class="tag">${f.status.toUpperCase()}</span><span class="poster-name">${f.title}</span></div>`;
-}
-function renderUpcoming(){
-let q=$("search").value.toLowerCase().trim();
-let ind=$("industry").value,lang=$("language").value,year=$("year").value,status=$("status").value,genre=$("genre").value;
-let list=upcoming.filter(f=>
-(!q||[f.title,f.cast,f.genre,f.industry,f.language].join(" ").toLowerCase().includes(q))&&
-(ind==="all"||f.industry===ind)&&
-(lang==="all"||f.language.split(" / ").includes(lang))&&
-(year==="all"||String(f.year)===year)&&
-(status==="all"||f.status===status)&&
-(genre==="all"||f.genre.toLowerCase().includes(genre.toLowerCase()))
-);
-$("count").textContent=list.length+" MOVIES";
-$("newGrid").innerHTML=list.length?list.map(f=>`
-<article class="card">
-${posterMarkup(f)}
-<div class="info">
-<h3>${f.title}</h3>
-<div class="meta">${f.industry} · ${f.language}<br>${f.genre} · ${f.year}<br>${f.date}</div>
-<div class="actions">
-<button class="detail" data-detail="${f.id}">DETAILS</button>
-<a class="trailer" href="${trailerUrl(f.title)}" target="_blank" rel="noopener">▶ TRAILER</a>
-<button class="save" data-save="${f.id}">${watchlist.includes(f.id)?"♥ SAVED":"♡ SAVE"}</button>
-<a class="book" href="${bookUrl(f)}">BOOK DEMO</a>
-</div>
-</div>
-</article>`).join(""):`<div class="empty">NO MOVIES MATCH YOUR SEARCH.</div>`;
-}
-function renderClassics(){
-$("classicGrid").innerHTML=classics.map(f=>{
-let url=posterUrl(f[4]);
-return `<article class="card classic-card" data-name="${f[0].toLowerCase()}" data-genre="${f[3]}">
-<div class="poster"><img src="${url}" alt="${f[0]} poster" loading="lazy" onerror="this.remove()"><span class="poster-name">${f[0]}</span></div>
-<div class="info"><h3>${f[0]}</h3><div class="meta">${f[2]} · ${f[1]}</div>
-<div class="actions"><a class="trailer" href="${trailerUrl(f[0])}" target="_blank" rel="noopener">▶ TRAILER</a></div></div>
-</article>`;
-}).join("");
-}
-function showDetails(id){
-let f=upcoming.find(x=>x.id===id);if(!f)return;
-$("modalTitle").textContent=f.title;
-$("modalBody").innerHTML=`
-<p><b>Release:</b> ${f.date}</p>
-<p><b>Industry:</b> ${f.industry}</p>
-<p><b>Language:</b> ${f.language}</p>
-<p><b>Genre:</b> ${f.genre}</p>
-<p><b>Director:</b> ${f.director}</p>
-<p><b>Cast:</b> ${f.cast}</p>
-<p>${f.overview}</p>
-<p style="color:#b99b65;font-size:10px">Release schedules and cast announcements can change.</p>`;
-$("modalActions").innerHTML=`<a class="trailer" target="_blank" rel="noopener" href="${trailerUrl(f.title)}">▶ WATCH TRAILER</a><a class="book" href="${bookUrl(f)}">BOOK DEMO</a>`;
-$("modal").classList.add("open");
-}
-$("newGrid").addEventListener("click",e=>{
-let detail=e.target.closest("[data-detail]"),save=e.target.closest("[data-save]");
-if(detail)showDetails(detail.dataset.detail);
-if(save){
-let id=save.dataset.save;
-watchlist=watchlist.includes(id)?watchlist.filter(x=>x!==id):[...watchlist,id];
-localStorage.setItem(watchKey,JSON.stringify(watchlist));renderUpcoming();
-}
+function updateMovies(){
+const query=search.value.toLowerCase().trim();
+let count=0;
+cards.forEach(card=>{
+const name=card.dataset.name;
+const category=card.dataset.genre;
+const matchName=name.includes(query);
+const matchGenre=genre==='all'||category===genre;
+card.style.display=matchName&&matchGenre?'':'none';
+if(matchName&&matchGenre)count++;
 });
-["search","industry","language","year","status","genre"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderUpcoming));
-$("close").onclick=()=>$("modal").classList.remove("open");
-$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("open")});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("open")});
-let activeGenre="all";
-function filterClassics(){
-let q=$("classicSearch").value.toLowerCase();
-document.querySelectorAll(".classic-card").forEach(c=>{
-c.style.display=c.dataset.name.includes(q)&&(activeGenre==="all"||c.dataset.genre===activeGenre)?"":"none";
-});
+empty.style.display=count?'none':'block';
 }
-$("classicSearch").addEventListener("input",filterClassics);
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
-document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");activeGenre=b.dataset.genre;filterClassics();
-}));
-renderUpcoming();renderClassics();
+
+search.addEventListener('input',updateMovies);
+filters.forEach(button=>{
+button.addEventListener('click',()=>{
+filters.forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+genre=button.dataset.genre;
+updateMovies();
+});
+});
 </script>
 </body>
 </html>
