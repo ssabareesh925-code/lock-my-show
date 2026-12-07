@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Select Seats | LOCK MY SHOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d7b36a;--gold2:#f4d99b}
+body{background:#080808;color:#fff;font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#090909;border-bottom:1px solid #ffffff15}
+.logo{font-family:'Cinzel',serif;font-size:22px;font-weight:800;color:var(--gold2)}
+nav{display:flex;gap:25px}
+nav a{font-size:11px;color:#aaa}
+nav a:hover{color:var(--gold)}
+.hero{padding:35px 7%;background:linear-gradient(100deg,#21160e,#080808)}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:4px;margin-bottom:10px}
+h1{font-family:'Cinzel',serif;font-size:clamp(27px,4vw,42px);color:var(--gold2)}
+.hero p{font-size:11px;color:#aaa;margin-top:10px}
+main{max-width:1200px;margin:auto;padding:35px 5% 65px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:35px}
+.theatre{text-align:center;background:#101010;border:1px solid #ffffff13;padding:35px 15px}
+.screen-wrap{margin:0 auto 50px;max-width:540px}
+.screen{height:9px;background:linear-gradient(90deg,transparent,#f4d99b,#fff3d2,#f4d99b,transparent);border-radius:50%;box-shadow:0 10px 30px #d7b36a55}
+.screen-label{font-size:9px;color:#888;letter-spacing:5px;margin-top:16px}
+.seating{display:flex;flex-direction:column;gap:13px;align-items:center}
+.seat-row{display:flex;align-items:center;gap:7px}
+.row-label{width:16px;color:#888;font-size:10px}
+.seat-group{display:flex;gap:5px}
+.aisle{width:14px}
+.seat{width:25px;height:23px;border:1px solid #777;background:#1b1b1b;border-radius:6px 6px 3px 3px;cursor:pointer;transition:.2s;position:relative}
+.seat:hover:not(.occupied){border-color:var(--gold);transform:translateY(-3px)}
+.seat.selected{background:var(--gold);border-color:var(--gold);box-shadow:0 0 12px #d7b36a66}
+.seat.premium{border-color:#a58cbb}
+.seat.premium.selected{background:#bca0db;border-color:#bca0db}
+.seat.occupied{background:#444;border-color:#444;cursor:not-allowed;opacity:.6}
+.legend{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:35px}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:10px;color:#aaa}
+.dot{width:14px;height:13px;border:1px solid #777;border-radius:3px}
+.dot.selected{background:var(--gold);border-color:var(--gold)}
+.dot.occupied{background:#444;border-color:#444}
+.dot.premium{border-color:#bca0db}
+.side{background:#121212;border:1px solid #ffffff18;padding:23px;height:max-content;position:sticky;top:20px}
+.side h2{font-family:'Cinzel',serif;font-size:17px;color:var(--gold2);margin-bottom:20px}
+.detail{padding:13px 0;border-bottom:1px solid #ffffff15}
+.detail small{font-size:9px;color:#888;letter-spacing:1px}
+.detail p{font-size:12px;margin-top:6px;overflow-wrap:anywhere}
+.seat-list{min-height:35px;color:var(--gold2);font-size:11px;line-height:1.8}
+.total{display:flex;justify-content:space-between;margin-top:20px;font-size:13px}
+.total strong{color:var(--gold2);font-size:19px}
+.continue{width:100%;border:0;background:linear-gradient(135deg,#f1d69b,#b78a43);color:#080808;padding:15px;margin-top:23px;font-weight:800;font-size:10px;letter-spacing:1px;cursor:pointer}
+.continue:disabled{opacity:.4;cursor:not-allowed}
+.note{font-size:9px;color:#888;line-height:1.7;margin-top:14px}
+footer{padding:25px 7%;border-top:1px solid #ffffff15;color:#777;font-size:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{position:static}.seat{width:22px;height:21px}.seat-row{gap:4px}.seat-group{gap:4px}.aisle{width:7px}}
+@media(max-width:430px){header{padding:15px 5%}.logo{font-size:17px}nav{gap:13px}nav a{font-size:9px}.theatre{padding:25px 4px}.seat{width:17px;height:19px}.seat-group{gap:3px}.seat-row{gap:3px}.row-label{width:12px;font-size:9px}.aisle{width:5px}.legend{gap:10px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">LOCK MY SHOW</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="movies.html">MOVIES</a>
+<a href="theatres.html">THEATRES</a>
+<a href="my-bookings.html">MY BOOKINGS</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="eyebrow">✦ YOUR PERFECT VIEW AWAITS</div>
+<h1>SELECT YOUR SEATS.</h1>
+<p>Choose your favourite seats and get ready for the big screen.</p>
+</section>
+
+<main>
+<div class="layout">
+
+<div class="theatre">
+
+<div class="screen-wrap">
+<div class="screen"></div>
+<div class="screen-label">SCREEN THIS WAY</div>
+</div>
+
+<div class="seating" id="seating"></div>
+
+<div class="legend">
+<div class="legend-item"><span class="dot"></span> Available</div>
+<div class="legend-item"><span class="dot selected"></span> Selected</div>
+<div class="legend-item"><span class="dot occupied"></span> Occupied</div>
+<div class="legend-item"><span class="dot premium"></span> Premium</div>
+</div>
+
+</div>
+
+<aside class="side">
+<h2>BOOKING SUMMARY</h2>
+
+<div class="detail">
+<small>MOVIE</small>
+<p id="movie">Loading...</p>
+</div>
+
+<div class="detail">
+<small>CINEMA</small>
+<p id="theatre">Loading...</p>
+</div>
+
+<div class="detail">
+<small>DATE & TIME</small>
+<p id="datetime">Loading...</p>
+</div>
+
+<div class="detail">
+<small>SELECTED SEATS</small>
+<p class="seat-list" id="seatList">No seats selected</p>
+</div>
+
+<div class="detail">
+<small>SEAT COUNT</small>
+<p id="count">0 seats</p>
+</div>
+
+<div class="total">
+<span>TOTAL AMOUNT</span>
+<strong id="total">₹0</strong>
+</div>
+
+<button class="continue" id="continueBtn" disabled>CONTINUE TO CHECKOUT →</button>
+
+<p class="note">Demo booking only. No real seat inventory or payment processing is connected.</p>
+</aside>
+
+</div>
+</main>
+
+<footer>
+<span style="font-family:Cinzel,serif;color:#f4d99b">LOCK MY SHOW</span>
+<span>YOUR GATEWAY TO THE BIG SCREEN.</span>
+<span>© 2026 LOCK MY SHOW</span>
+</footer>
+
+<script>
+const params=new URLSearchParams(location.search);
+
+const movieId=params.get('movie')||'oppenheimer';
+const theatreId=params.get('theatre')||'inox-brookefields';
+const date=params.get('date')||new Date().toISOString().slice(0,10);
+const time=params.get('time')||'10:00 AM';
+const basePrice=Number(params.get('price'))||150;
+
+const movies={
+oppenheimer:'Oppenheimer',
+dune:'Dune: Part Two',
+deadpool:'Deadpool & Wolverine',
+spiderman:'Spider-Man: Across the Spider-Verse',
+interstellar:'Interstellar',
+avengers:'Avengers: Endgame',
+batman:'The Batman',
+insideout:'Inside Out 2'
+};
+
+const theatres={
+'inox-brookefields':'INOX - Brookefields',
+'pvr-prozone':'PVR - Prozone Mall',
+'sathyam':'Sathyam Cinemas',
+'pvr-vr':'PVR - VR Chennai',
+'pvr-orion':'PVR - Orion Mall',
+'city-cinema':'City Cinema - Demo'
+};
+
+document.getElementById('movie').textContent=movies[movieId]||'Featured Movie';
+document.getElementById('theatre').textContent=theatres[theatreId]||'Selected Cinema';
+document.getElementById('datetime').textContent=date+' · '+time;
+
+const seating=document.getElementById('seating');
+const selected=new Map();
+
+const rows='ABCDEFGH'.split('');
+const seatsPerRow=10;
+
+function isOccupied(row,index){
+return (row.charCodeAt(0)+index*7)%13===0 ||
+(row==='H'&&index===4);
+}
+
+function createSeating(){
+rows.forEach((row,rowIndex)=>{
+const rowElement=document.createElement('div');
+rowElement.className='seat-row';
+
+const label=document.createElement('span');
+label.className='row-label';
+label.textContent=row;
+rowElement.appendChild(label);
+
+for(let group=0;group<2;group++){
+const groupElement=document.createElement('div');
+groupElement.className='seat-group';
+
+for(let i=0;i<5;i++){
+const index=group*5+i;
+const seat=document.createElement('button');
+seat.type='button';
+seat.className='seat'+(rowIndex>=5?' premium':'');
+seat.title=row+(index+1);
+seat.setAttribute('aria-label','Seat '+row+(index+1));
+
+if(isOccupied(row,index)){
+seat.classList.add('occupied');
+seat.disabled=true;
+}else{
+seat.addEventListener('click',()=>toggleSeat(seat,row,index));
+}
+
+groupElement.appendChild(seat);
+}
+
+rowElement.appendChild(groupElement);
+
+if(group===0){
+const aisle=document.createElement('div');
+aisle.className='aisle';
+rowElement.appendChild(aisle);
+}
+}
+
+seating.appendChild(rowElement);
+});
+}
+
+function toggleSeat(element,row,index){
+const seatId=row+(index+1);
+
+if(selected.has(seatId)){
+selected.delete(seatId);
+element.classList.remove('selected');
+}else{
+if(selected.size>=8){
+alert('Maximum 8 seats can be selected per booking.');
+return;
+}
+selected.set(seatId,{premium:row.charCodeAt(0)>=70});
+element.classList.add('selected');
+}
+updateSummary();
+}
+
+function updateSummary(){
+const seats=[...selected.keys()].sort();
+const count=seats.length;
+
+const total=[...selected.values()].reduce((sum,seat)=>{
+return sum+basePrice+(seat.premium?100:0);
+},0);
+
+document.getElementById('seatList').textContent=
+count?seats.join(', '):'No seats selected';
+
+document.getElementById('count').textContent=count+' seat'+(count===1?'':'s');
+document.getElementById('total').textContent='₹'+total;
+
+document.getElementById('continueBtn').disabled=count===0;
+}
+
+document.getElementById('continueBtn').addEventListener('click',()=>{
+if(selected.size===0)return;
+
+const next=new URL('checkout.html',location.href);
+next.searchParams.set('movie',movieId);
+next.searchParams.set('theatre',theatreId);
+next.searchParams.set('date',date);
+next.searchParams.set('time',time);
+next.searchParams.set('price',basePrice);
+next.searchParams.set('seats',[...selected.keys()].sort().join(','));
+
+location.href=next.toString();
+});
+
+createSeating();
+updateSummary();
+</script>
+</body>
+</html>
