@@ -1,0 +1,306 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Checkout | LOCK MY SHOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d7b36a;--light:#f4d99b}
+body{background:#080808;color:#fff;font-family:'DM Sans',sans-serif}
+header{height:75px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff18}
+.logo{font-family:'Cinzel',serif;color:var(--light);font-size:22px;font-weight:800;text-decoration:none}
+nav{display:flex;gap:25px}
+nav a{font-size:10px;color:#aaa;text-decoration:none}
+nav a:hover{color:var(--gold)}
+.hero{padding:36px 7%;background:linear-gradient(100deg,#24180f,#080808)}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);margin-bottom:10px}
+h1{font-family:'Cinzel',serif;font-size:clamp(28px,4vw,42px);color:var(--light)}
+.hero p{font-size:11px;color:#aaa;margin-top:10px}
+main{max-width:1050px;margin:auto;padding:40px 5% 70px}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:30px;align-items:start}
+.panel{background:#111;border:1px solid #ffffff18;padding:28px}
+.panel h2{font-family:'Cinzel',serif;font-size:17px;color:var(--light);margin-bottom:25px}
+.field{margin-bottom:19px}
+label{display:block;color:#aaa;font-size:10px;letter-spacing:1px;margin-bottom:8px}
+input{width:100%;padding:14px;background:#090909;border:1px solid #333;color:white;outline:none;font:13px 'DM Sans',sans-serif}
+input:focus{border-color:var(--gold)}
+.payment{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.payment label{margin:0}
+.payment-option{border:1px solid #333;padding:14px;cursor:pointer;display:flex;align-items:center;gap:10px;font-size:11px;color:#ddd}
+.payment-option:has(input:checked){border-color:var(--gold);background:#d7b36a12}
+.payment-option input{width:auto;accent-color:var(--gold)}
+.summary-line{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff12;font-size:11px;color:#aaa}
+.summary-line strong{color:white;text-align:right;overflow-wrap:anywhere}
+.summary-line.total{margin-top:10px;border:0;font-size:13px;color:white}
+.summary-line.total strong{font-size:22px;color:var(--light)}
+.movie-name{font-family:'Cinzel',serif;color:var(--light);font-size:17px;margin-bottom:7px}
+.cinema{font-size:11px;color:#aaa;line-height:1.8;margin-bottom:20px}
+.seats{color:var(--gold2);font-size:11px}
+.pay-btn{width:100%;background:linear-gradient(135deg,#f4d99b,#b88b43);border:0;padding:16px;font-size:11px;font-weight:800;letter-spacing:1px;cursor:pointer;margin-top:22px;color:#090909}
+.pay-btn:hover{filter:brightness(1.1)}
+.note{font-size:9px;color:#777;line-height:1.8;margin-top:15px}
+.secure{color:#8eae8c;font-size:10px;margin-top:20px}
+footer{border-top:1px solid #ffffff18;padding:25px 7%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;color:#777;font-size:10px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}}
+@media(max-width:430px){header{padding:15px 5%}.logo{font-size:17px}nav{gap:12px}nav a{font-size:9px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">LOCK MY SHOW</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="movies.html">MOVIES</a>
+<a href="theatres.html">THEATRES</a>
+<a href="my-bookings.html">MY BOOKINGS</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="eyebrow">✦ ALMOST THERE</div>
+<h1>COMPLETE YOUR BOOKING.</h1>
+<p>Your movie night is just one step away.</p>
+</section>
+
+<main>
+<div class="layout">
+
+<section class="panel">
+<h2>YOUR DETAILS</h2>
+
+<form id="checkoutForm">
+
+<div class="field">
+<label for="name">FULL NAME</label>
+<input id="name" name="name" type="text" placeholder="Enter your full name" required minlength="2">
+</div>
+
+<div class="field">
+<label for="email">EMAIL ADDRESS</label>
+<input id="email" name="email" type="email" placeholder="you@example.com" required>
+</div>
+
+<div class="field">
+<label for="phone">MOBILE NUMBER</label>
+<input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" pattern="[6-9][0-9]{9}" required>
+</div>
+
+<div class="field">
+<label>SELECT DEMO PAYMENT METHOD</label>
+<div class="payment">
+
+<label class="payment-option">
+<input type="radio" name="payment" value="UPI" checked>
+<span>◈ UPI</span>
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="Card">
+<span>▣ Card</span>
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="Net Banking">
+<span>▤ Net Banking</span>
+</label>
+
+<label class="payment-option">
+<input type="radio" name="payment" value="Cash Demo">
+<span>₹ Cash Demo</span>
+</label>
+
+</div>
+</div>
+
+<button class="pay-btn" type="submit">CONFIRM DEMO BOOKING →</button>
+
+<p class="note">This is a demonstration checkout. No actual payment will be collected, and no bank, UPI or card transaction will occur.</p>
+<p class="secure">✦ DEMO CHECKOUT · NO REAL PAYMENT REQUIRED</p>
+
+</form>
+</section>
+
+<aside class="panel">
+<h2>ORDER SUMMARY</h2>
+
+<div class="movie-name" id="movie">Movie</div>
+<div class="cinema" id="cinema">Cinema details</div>
+
+<div class="summary-line">
+<span>SHOW DATE</span>
+<strong id="date">—</strong>
+</div>
+
+<div class="summary-line">
+<span>SHOW TIME</span>
+<strong id="time">—</strong>
+</div>
+
+<div class="summary-line">
+<span>SELECTED SEATS</span>
+<strong class="seats" id="seats">—</strong>
+</div>
+
+<div class="summary-line">
+<span>TICKET COUNT</span>
+<strong id="count">0</strong>
+</div>
+
+<div class="summary-line">
+<span>STANDARD TICKETS</span>
+<strong id="standard">₹0</strong>
+</div>
+
+<div class="summary-line">
+<span>PREMIUM SEATS</span>
+<strong id="premium">₹0</strong>
+</div>
+
+<div class="summary-line">
+<span>CONVENIENCE FEE</span>
+<strong id="fee">₹0</strong>
+</div>
+
+<div class="summary-line total">
+<span>TOTAL PAYABLE</span>
+<strong id="total">₹0</strong>
+</div>
+
+<p class="note">Illustrative demo prices only. Actual cinema prices and seat availability are not connected.</p>
+</aside>
+
+</div>
+</main>
+
+<footer>
+<span style="font-family:Cinzel,serif;color:#f4d99b">LOCK MY SHOW</span>
+<span>YOUR GATEWAY TO THE BIG SCREEN.</span>
+<span>© 2026 LOCK MY SHOW</span>
+</footer>
+
+<script>
+const params=new URLSearchParams(location.search);
+
+const movieId=params.get('movie')||'oppenheimer';
+const theatreId=params.get('theatre')||'inox-brookefields';
+const date=params.get('date')||'';
+const time=params.get('time')||'';
+const basePrice=Number(params.get('price'))||150;
+
+const seats=(params.get('seats')||'').split(',').filter(Boolean);
+
+const movies={
+oppenheimer:'Oppenheimer',
+dune:'Dune: Part Two',
+deadpool:'Deadpool & Wolverine',
+spiderman:'Spider-Man: Across the Spider-Verse',
+interstellar:'Interstellar',
+avengers:'Avengers: Endgame',
+batman:'The Batman',
+insideout:'Inside Out 2'
+};
+
+const theatres={
+'inox-brookefields':'INOX - Brookefields, Coimbatore',
+'pvr-prozone':'PVR - Prozone Mall, Coimbatore',
+'sathyam':'Sathyam Cinemas, Chennai',
+'pvr-vr':'PVR - VR Chennai',
+'pvr-orion':'PVR - Orion Mall, Bengaluru',
+'city-cinema':'City Cinema - Demo, Thanjavur'
+};
+
+if(!seats.length){
+document.getElementById('checkoutForm').innerHTML=
+'<h2>NO SEATS SELECTED</h2><p style="color:#aaa;font-size:12px">Please select your seats before continuing.</p><a href="theatres.html" style="display:inline-block;margin-top:20px;color:#d7b36a">Return to cinemas →</a>';
+}
+
+const standardSeats=seats.filter(s=>s.charCodeAt(0)<70);
+const premiumSeats=seats.filter(s=>s.charCodeAt(0)>=70);
+
+const standardAmount=standardSeats.length*basePrice;
+const premiumAmount=premiumSeats.length*(basePrice+100);
+const convenienceFee=seats.length?Math.round((standardAmount+premiumAmount)*0.02):0;
+const total=standardAmount+premiumAmount+convenienceFee;
+
+document.getElementById('movie').textContent=movies[movieId]||'Featured Movie';
+document.getElementById('cinema').textContent=theatres[theatreId]||'Selected Cinema';
+document.getElementById('date').textContent=date||'Not specified';
+document.getElementById('time').textContent=time||'Not specified';
+document.getElementById('seats').textContent=seats.join(', ')||'None';
+document.getElementById('count').textContent=seats.length;
+document.getElementById('standard').textContent='₹'+standardAmount;
+document.getElementById('premium').textContent='₹'+premiumAmount;
+document.getElementById('fee').textContent='₹'+convenienceFee;
+document.getElementById('total').textContent='₹'+total;
+
+document.getElementById('checkoutForm').addEventListener('submit',function(event){
+event.preventDefault();
+
+if(!seats.length){
+alert('Please select seats first.');
+return;
+}
+
+const form=new FormData(this);
+const name=String(form.get('name')||'').trim();
+const email=String(form.get('email')||'').trim();
+const phone=String(form.get('phone')||'').trim();
+const payment=String(form.get('payment')||'UPI');
+
+if(!name||!email||!/^[6-9][0-9]{9}$/.test(phone)){
+alert('Please enter valid customer details.');
+return;
+}
+
+const bookingId='LMS'+Date.now().toString().slice(-9);
+
+const booking={
+id:bookingId,
+name,
+email,
+phone,
+payment,
+movieId,
+movie:movies[movieId]||'Featured Movie',
+theatreId,
+theatre:theatres[theatreId]||'Selected Cinema',
+date,
+time,
+seats,
+standardAmount,
+premiumAmount,
+convenienceFee,
+total,
+status:'Confirmed',
+createdAt:new Date().toISOString()
+};
+
+try{
+const existing=JSON.parse(localStorage.getItem('lmsBookings')||'[]');
+
+if(!Array.isArray(existing)){
+throw new Error('Invalid booking storage');
+}
+
+existing.push(booking);
+localStorage.setItem('lmsBookings',JSON.stringify(existing));
+localStorage.setItem('lmsLatestBooking',JSON.stringify(booking));
+
+const ticketUrl=new URL('ticket.html',location.href);
+ticketUrl.searchParams.set('id',bookingId);
+location.href=ticketUrl.toString();
+
+}catch(error){
+alert('Could not save your demo booking. Please check your browser storage and try again.');
+console.error(error);
+}
+});
+</script>
+
+</body>
+</html>
