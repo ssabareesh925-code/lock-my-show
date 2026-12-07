@@ -175,7 +175,7 @@ const theatres={
 'city-cinema':'City Cinema - Demo'
 };
 
-document.getElementById('movie').textContent=movies[movieId]||'Featured Movie';
+document.getElementById('movie').textContent=movies[movieId]||params.get('title')||'Featured Movie';
 document.getElementById('theatre').textContent=theatres[theatreId]||'Selected Cinema';
 document.getElementById('datetime').textContent=date+' · '+time;
 
@@ -274,6 +274,7 @@ if(selected.size===0)return;
 
 const next=new URL('checkout.html',location.href);
 next.searchParams.set('movie',movieId);
+if(params.get('title'))next.searchParams.set('title',params.get('title'));
 next.searchParams.set('theatre',theatreId);
 next.searchParams.set('date',date);
 next.searchParams.set('time',time);
