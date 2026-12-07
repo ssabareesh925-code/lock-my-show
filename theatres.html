@@ -199,11 +199,13 @@ city.addEventListener('change',filterCinemas);
 // Preserve selected movie while moving to showtimes
 const params=new URLSearchParams(location.search);
 const movie=params.get('movie');
+const movieTitle=params.get('title');
 
 document.querySelectorAll('.choose').forEach(link=>{
 if(movie){
 const url=new URL(link.href);
 url.searchParams.set('movie',movie);
+if(movieTitle)url.searchParams.set('title',movieTitle);
 link.href=url.toString();
 }
 });
