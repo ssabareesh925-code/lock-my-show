@@ -175,7 +175,7 @@ const theatres={
 'city-cinema':'City Cinema - Demo'
 };
 
-document.getElementById('movieName').textContent=movies[movieId]||'Featured Movie';
+document.getElementById('movieName').textContent=movies[movieId]||params.get('title')||'Featured Movie';
 document.getElementById('theatreName').textContent=theatres[theatreId]||'Selected Cinema';
 
 let selectedDate='';
@@ -246,6 +246,7 @@ if(!selectedTime||!selectedDate)return;
 
 const next=new URL('seats.html',location.href);
 next.searchParams.set('movie',movieId);
+if(params.get('title'))next.searchParams.set('title',params.get('title'));
 next.searchParams.set('theatre',theatreId);
 next.searchParams.set('date',selectedDate);
 next.searchParams.set('time',selectedTime);
