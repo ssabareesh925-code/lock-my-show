@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Movie Details | LOCK MY SHOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d7b36a;--gold2:#f4d99b}
+body{background:#080808;color:#fff;font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#090909;border-bottom:1px solid #ffffff15;position:relative;z-index:5}
+.logo{font-family:'Cinzel',serif;font-size:22px;font-weight:800;color:var(--gold2)}
+nav{display:flex;gap:27px}
+nav a{font-size:11px;color:#aaa}
+nav a:hover{color:var(--gold)}
+.sign{border:1px solid var(--gold);padding:11px 20px;color:var(--gold2);font-size:11px}
+.hero{min-height:570px;position:relative;display:flex;align-items:center;padding:70px 8%;background:linear-gradient(90deg,#080808 0%,#080808e8 42%,#08080855 100%),linear-gradient(0deg,#080808,transparent 40%);overflow:hidden}
+.backdrop{position:absolute;inset:0;background-position:center;background-size:cover;z-index:-1;filter:blur(2px);opacity:.5}
+.details{display:flex;gap:48px;align-items:center;max-width:1100px;position:relative}
+.poster{width:270px;height:400px;object-fit:cover;border:1px solid #d7b36a66;box-shadow:0 20px 60px #000}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:5px;margin-bottom:20px}
+h1{font-family:'Cinzel',serif;font-size:clamp(34px,5vw,60px);line-height:1.2;color:var(--gold2)}
+.meta{display:flex;gap:18px;flex-wrap:wrap;color:#bbb;font-size:12px;margin:22px 0}
+.rating{color:var(--gold2)}
+.description{color:#bbb;font-size:13px;line-height:1.9;max-width:590px}
+.actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+.btn{padding:15px 25px;font-size:11px;letter-spacing:1px;font-weight:700;display:inline-block}
+.primary{background:linear-gradient(135deg,#f1d69b,#b78a43);color:#080808;border:0}
+.outline{border:1px solid #ffffff55;color:white}
+.primary:hover{filter:brightness(1.15)}
+.outline:hover{border-color:var(--gold);color:var(--gold)}
+main{padding:55px 8% 80px}
+.section-title{font-family:'Cinzel',serif;font-size:24px;color:var(--gold2);margin-bottom:25px}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.info-box{padding:22px;background:#121212;border:1px solid #ffffff15}
+.info-box small{display:block;color:#888;font-size:10px;letter-spacing:2px;margin-bottom:12px}
+.info-box strong{font-size:13px;font-weight:600}
+.cast{margin-top:60px}
+.cast-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.cast-card{background:#121212;padding:20px;border:1px solid #ffffff12}
+.cast-card strong{display:block;font-size:13px}
+.cast-card span{font-size:11px;color:#999;display:block;margin-top:7px}
+.trailer{margin-top:60px}
+.trailer-box{background:linear-gradient(120deg,#24170e,#100d0a);border:1px solid #d7b36a44;padding:65px 20px;text-align:center}
+.trailer-box p{color:#aaa;font-size:12px;margin:12px}
+.trailer-box a{display:inline-block;margin-top:15px;color:var(--gold2);border:1px solid var(--gold);padding:12px 22px;font-size:11px}
+footer{padding:30px 7%;border-top:1px solid #ffffff15;color:#777;font-size:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:750px){
+header{height:auto;padding:20px 5%;flex-wrap:wrap;gap:15px}
+nav{width:100%;overflow-x:auto;gap:18px}
+.hero{padding:45px 5%}
+.details{gap:25px}
+.poster{width:170px;height:260px}
+.info-grid,.cast-grid{grid-template-columns:repeat(2,1fr)}
+main{padding:40px 5%}
+}
+@media(max-width:480px){
+.details{flex-direction:column;align-items:flex-start}
+.poster{width:190px;height:280px}
+.info-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">LOCK MY SHOW</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="movies.html">MOVIES</a>
+<a href="theatres.html">THEATRES</a>
+<a href="my-bookings.html">MY BOOKINGS</a>
+</nav>
+<a href="login.html" class="sign">SIGN IN</a>
+</header>
+
+<section class="hero">
+<div class="backdrop" id="backdrop"></div>
+<div class="details">
+<img id="poster" class="poster" src="" alt="Movie poster">
+<div>
+<div class="eyebrow">✦ CINEMA EXPERIENCE</div>
+<h1 id="title">Loading Movie...</h1>
+<div class="meta">
+<span id="year"></span>
+<span id="duration"></span>
+<span id="genre"></span>
+<span class="rating" id="rating"></span>
+</div>
+<p class="description" id="description"></p>
+<div class="actions">
+<a id="bookBtn" class="btn primary" href="theatres.html">BOOK TICKETS ↗</a>
+<a href="movies.html" class="btn outline">← BACK TO MOVIES</a>
+</div>
+</div>
+</div>
+</section>
+
+<main>
+<h2 class="section-title">MOVIE INFORMATION</h2>
+<div class="info-grid">
+<div class="info-box"><small>RELEASE YEAR</small><strong id="infoYear">—</strong></div>
+<div class="info-box"><small>RATING</small><strong id="infoRating">—</strong></div>
+<div class="info-box"><small>GENRE</small><strong id="infoGenre">—</strong></div>
+<div class="info-box"><small>LANGUAGE</small><strong>English</strong></div>
+</div>
+
+<section class="cast">
+<h2 class="section-title">FEATURED CAST</h2>
+<div class="cast-grid" id="castGrid"></div>
+</section>
+
+<section class="trailer">
+<h2 class="section-title">BEHIND THE EXPERIENCE</h2>
+<div class="trailer-box">
+<div style="font-size:35px;color:#d7b36a">▶</div>
+<h2 style="font-family:Cinzel,serif;margin-top:15px">THE CINEMATIC WORLD</h2>
+<p>Discover the story before you enter the theatre.</p>
+<a id="trailerBtn" href="https://www.youtube.com/results?search_query=movie+official+trailer" target="_blank" rel="noopener">WATCH TRAILER ↗</a>
+</div>
+</section>
+</main>
+
+<footer>
+<span style="font-family:Cinzel,serif;color:#f4d99b">LOCK MY SHOW</span>
+<span>YOUR GATEWAY TO THE BIG SCREEN.</span>
+<span>© 2026 LOCK MY SHOW</span>
+</footer>
+
+<script>
+const movies={
+oppenheimer:{
+title:"Oppenheimer",
+year:"2023",
+duration:"3h 0m",
+genre:"Drama · Thriller",
+rating:"★ 8.3 / 10",
+poster:"https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJIt8st5dglvd.jpg",
+description:"The story of J. Robert Oppenheimer and his role in the development of the atomic bomb. A gripping cinematic journey through ambition, science and the consequences of discovery.",
+cast:[["Cillian Murphy","J. Robert Oppenheimer"],["Emily Blunt","Kitty Oppenheimer"],["Robert Downey Jr.","Lewis Strauss"],["Matt Damon","Leslie Groves"]]
+},
+dune:{
+title:"Dune: Part Two",
+year:"2024",
+duration:"2h 46m",
+genre:"Sci-Fi · Adventure",
+rating:"★ 8.5 / 10",
+poster:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
+description:"Paul Atreides unites with Chani and the Fremen while seeking revenge against those who destroyed his family. A spectacular journey across the desert planet Arrakis.",
+cast:[["Timothée Chalamet","Paul Atreides"],["Zendaya","Chani"],["Rebecca Ferguson","Lady Jessica"],["Austin Butler","Feyd-Rautha"]]
+},
+deadpool:{
+title:"Deadpool & Wolverine",
+year:"2024",
+duration:"2h 8m",
+genre:"Action · Comedy",
+rating:"★ 7.6 / 10",
+poster:"https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg",
+description:"Deadpool joins forces with Wolverine for an unpredictable multiverse adventure filled with action, humour and surprises.",
+cast:[["Ryan Reynolds","Deadpool"],["Hugh Jackman","Wolverine"],["Emma Corrin","Cassandra Nova"],["Morena Baccarin","Vanessa"]]
+},
+spiderman:{
+title:"Spider-Man: Across the Spider-Verse",
+year:"2023",
+duration:"2h 20m",
+genre:"Animation · Action",
+rating:"★ 8.6 / 10",
+poster:"https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+description:"Miles Morales journeys across the multiverse and encounters a team of Spider-People protecting its very existence.",
+cast:[["Shameik Moore","Miles Morales"],["Hailee Steinfeld","Gwen Stacy"],["Oscar Isaac","Miguel O'Hara"],["Jake Johnson","Peter B. Parker"]]
+},
+interstellar:{
+title:"Interstellar",
+year:"2014",
+duration:"2h 49m",
+genre:"Sci-Fi · Drama",
+rating:"★ 8.7 / 10",
+poster:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+description:"A team of explorers travels beyond this galaxy to discover whether mankind has a future among the stars.",
+cast:[["Matthew McConaughey","Cooper"],["Anne Hathaway","Brand"],["Jessica Chastain","Murph"],["Michael Caine","Professor Brand"]]
+},
+avengers:{
+title:"Avengers: Endgame",
+year:"2019",
+duration:"3h 1m",
+genre:"Action · Adventure",
+rating:"★ 8.4 / 10",
+poster:"https://image.tmdb.org/t/p/w500/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+description:"The remaining Avengers assemble for one final mission to restore the universe after a devastating loss.",
+cast:[["Robert Downey Jr.","Tony Stark"],["Chris Evans","Steve Rogers"],["Mark Ruffalo","Bruce Banner"],["Chris Hemsworth","Thor"]]
+},
+batman:{
+title:"The Batman",
+year:"2022",
+duration:"2h 56m",
+genre:"Action · Crime",
+rating:"★ 7.8 / 10",
+poster:"https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+description:"Batman investigates corruption in Gotham City while pursuing a mysterious killer known as the Riddler.",
+cast:[["Robert Pattinson","Bruce Wayne"],["Zoë Kravitz","Selina Kyle"],["Paul Dano","The Riddler"],["Jeffrey Wright","James Gordon"]]
+},
+insideout:{
+title:"Inside Out 2",
+year:"2024",
+duration:"1h 36m",
+genre:"Animation · Comedy",
+rating:"★ 7.6 / 10",
+poster:"https://image.tmdb.org/t/p/w500/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg",
+description:"Riley enters her teenage years as new emotions arrive and change the way she understands herself and the world.",
+cast:[["Amy Poehler","Joy"],["Maya Hawke","Anxiety"],["Phyllis Smith","Sadness"],["Lewis Black","Anger"]]
+}
+};
+
+const id=new URLSearchParams(location.search).get("movie")||"oppenheimer";
+const movie=movies[id]||movies.oppenheimer;
+
+document.title=movie.title+" | LOCK MY SHOW";
+document.getElementById("title").textContent=movie.title;
+document.getElementById("year").textContent=movie.year;
+document.getElementById("duration").textContent=movie.duration;
+document.getElementById("genre").textContent=movie.genre;
+document.getElementById("rating").textContent=movie.rating;
+document.getElementById("description").textContent=movie.description;
+document.getElementById("poster").src=movie.poster;
+document.getElementById("backdrop").style.backgroundImage=`url("${movie.poster.replace("/w500/","/original/")}")`;
+
+document.getElementById("infoYear").textContent=movie.year;
+document.getElementById("infoRating").textContent=movie.rating;
+document.getElementById("infoGenre").textContent=movie.genre;
+
+document.getElementById("trailerBtn").href=
+"https://www.youtube.com/results?search_query="+encodeURIComponent(movie.title+" official trailer");
+
+document.getElementById("bookBtn").href=
+"theatres.html?movie="+encodeURIComponent(id);
+
+document.getElementById("castGrid").innerHTML=movie.cast.map(person=>
+`<div class="cast-card"><strong>${person[0]}</strong><span>${person[1]}</span></div>`
+).join("");
+</script>
+</body>
+</html>
