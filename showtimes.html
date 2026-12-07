@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Showtimes | LOCK MY SHOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d7b36a;--gold2:#f4d99b}
+body{background:#080808;color:white;font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#090909;border-bottom:1px solid #ffffff15}
+.logo{font-family:'Cinzel',serif;font-size:22px;font-weight:800;color:var(--gold2)}
+nav{display:flex;gap:25px}
+nav a{font-size:11px;color:#aaa}
+nav a:hover{color:var(--gold)}
+.hero{padding:55px 7%;background:linear-gradient(110deg,#21160e,#080808)}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:5px;margin-bottom:15px}
+h1{font-family:'Cinzel',serif;font-size:clamp(32px,5vw,52px);color:var(--gold2)}
+.hero p{font-size:12px;color:#aaa;margin-top:12px}
+main{padding:45px 7% 80px;max-width:1300px;margin:auto}
+.summary{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#121212;border:1px solid #ffffff18;padding:24px;margin-bottom:40px;flex-wrap:wrap}
+.summary h2{font-family:'Cinzel',serif;font-size:19px;color:var(--gold2)}
+.summary p{font-size:11px;color:#999;margin-top:9px}
+.change{border:1px solid var(--gold);padding:11px 17px;font-size:10px;color:var(--gold2)}
+.section-title{font-family:'Cinzel',serif;font-size:22px;color:var(--gold2);margin-bottom:23px}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:45px}
+.date{background:#151515;border:1px solid #333;padding:17px 5px;text-align:center;cursor:pointer;color:#aaa}
+.date strong{display:block;font-size:17px;margin:7px 0;color:white}
+.date span{font-size:9px;letter-spacing:1px}
+.date.active{background:#d7b36a;color:#080808;border-color:var(--gold)}
+.date.active strong{color:#080808}
+.show-group{background:#111;border:1px solid #ffffff16;padding:25px;margin-bottom:18px}
+.group-head{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.group-head h3{font-size:15px}
+.group-head p{font-size:10px;color:#999;margin-top:7px}
+.format{font-size:9px;color:var(--gold2);border:1px solid #d7b36a55;padding:7px 11px}
+.slots{display:flex;gap:13px;flex-wrap:wrap}
+.slot{background:#181818;border:1px solid #444;color:#ddd;padding:15px 20px;min-width:125px;cursor:pointer;text-align:center;transition:.2s}
+.slot strong{display:block;font-size:12px}
+.slot small{display:block;color:#999;font-size:9px;margin-top:6px}
+.slot:hover,.slot.active{border-color:var(--gold);background:#302519;color:var(--gold2)}
+.slot:disabled{opacity:.4;cursor:not-allowed}
+.continue{margin-top:35px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:23px;background:#15110c;border:1px solid #d7b36a33}
+.continue p{font-size:12px;color:#aaa}
+.continue strong{color:var(--gold2)}
+.btn{background:linear-gradient(135deg,#f1d69b,#b78a43);border:0;padding:15px 25px;font-weight:800;font-size:10px;letter-spacing:1px;color:#080808;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.notice{color:#888;font-size:10px;margin-top:25px;line-height:1.8}
+footer{padding:30px 7%;border-top:1px solid #ffffff15;color:#777;font-size:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:650px){
+header{height:auto;padding:20px 5%;flex-wrap:wrap;gap:15px}
+nav{width:100%;overflow-x:auto}
+.hero{padding:45px 5%}
+main{padding:35px 5%}
+.dates{grid-template-columns:repeat(4,1fr)}
+.date{padding:14px 4px}
+.show-group{padding:18px}
+.slot{min-width:calc(50% - 7px);flex:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">LOCK MY SHOW</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="movies.html">MOVIES</a>
+<a href="theatres.html">THEATRES</a>
+<a href="my-bookings.html">MY BOOKINGS</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="eyebrow">✦ YOUR CINEMA JOURNEY</div>
+<h1>CHOOSE YOUR SHOW.</h1>
+<p>Select your preferred date, screen and showtime.</p>
+</section>
+
+<main>
+
+<div class="summary">
+<div>
+<h2 id="movieName">Movie Selection</h2>
+<p id="theatreName">Selected Cinema</p>
+<p id="selectedDate">Choose your preferred date</p>
+</div>
+<a href="theatres.html" class="change">CHANGE CINEMA ↗</a>
+</div>
+
+<h2 class="section-title">SELECT A DATE</h2>
+<div class="dates" id="dates"></div>
+
+<h2 class="section-title">AVAILABLE SHOWTIMES</h2>
+
+<div class="show-group">
+<div class="group-head">
+<div>
+<h3>STANDARD SCREEN</h3>
+<p>Regular cinema experience</p>
+</div>
+<span class="format">2D · ENGLISH</span>
+</div>
+<div class="slots">
+<button class="slot" data-time="10:00 AM" data-price="150"><strong>10:00 AM</strong><small>₹150 onwards</small></button>
+<button class="slot" data-time="01:15 PM" data-price="150"><strong>01:15 PM</strong><small>₹150 onwards</small></button>
+<button class="slot" data-time="04:30 PM" data-price="180"><strong>04:30 PM</strong><small>₹180 onwards</small></button>
+<button class="slot" data-time="07:45 PM" data-price="200"><strong>07:45 PM</strong><small>₹200 onwards</small></button>
+</div>
+</div>
+
+<div class="show-group">
+<div class="group-head">
+<div>
+<h3>PREMIUM SCREEN</h3>
+<p>Enhanced viewing experience</p>
+</div>
+<span class="format">2D · ENGLISH</span>
+</div>
+<div class="slots">
+<button class="slot" data-time="11:30 AM" data-price="220"><strong>11:30 AM</strong><small>₹220 onwards</small></button>
+<button class="slot" data-time="02:45 PM" data-price="220"><strong>02:45 PM</strong><small>₹220 onwards</small></button>
+<button class="slot" data-time="06:00 PM" data-price="250"><strong>06:00 PM</strong><small>₹250 onwards</small></button>
+<button class="slot" data-time="09:15 PM" data-price="250"><strong>09:15 PM</strong><small>₹250 onwards</small></button>
+</div>
+</div>
+
+<div class="continue">
+<div>
+<p>YOUR SELECTED SHOW</p>
+<strong id="selection">No show selected</strong>
+<p id="price">Select a showtime to continue</p>
+</div>
+<button class="btn" id="continueBtn" disabled>SELECT YOUR SEATS →</button>
+</div>
+
+<p class="notice">
+DEMO BOOKING NOTICE: Showtimes and prices are illustrative demonstration data. No real cinema inventory or live ticket availability is connected.
+</p>
+</main>
+
+<footer>
+<span style="font-family:Cinzel,serif;color:#f4d99b">LOCK MY SHOW</span>
+<span>YOUR GATEWAY TO THE BIG SCREEN.</span>
+<span>© 2026 LOCK MY SHOW</span>
+</footer>
+
+<script>
+const params=new URLSearchParams(location.search);
+
+const movieId=params.get('movie')||'oppenheimer';
+const theatreId=params.get('theatre')||'inox-brookefields';
+
+const movies={
+oppenheimer:'Oppenheimer',
+dune:'Dune: Part Two',
+deadpool:'Deadpool & Wolverine',
+spiderman:'Spider-Man: Across the Spider-Verse',
+interstellar:'Interstellar',
+avengers:'Avengers: Endgame',
+batman:'The Batman',
+insideout:'Inside Out 2'
+};
+
+const theatres={
+'inox-brookefields':'INOX - Brookefields',
+'pvr-prozone':'PVR - Prozone Mall',
+'sathyam':'Sathyam Cinemas',
+'pvr-vr':'PVR - VR Chennai',
+'pvr-orion':'PVR - Orion Mall',
+'city-cinema':'City Cinema - Demo'
+};
+
+document.getElementById('movieName').textContent=movies[movieId]||'Featured Movie';
+document.getElementById('theatreName').textContent=theatres[theatreId]||'Selected Cinema';
+
+let selectedDate='';
+let selectedTime='';
+let selectedPrice=0;
+
+const dateContainer=document.getElementById('dates');
+
+function formatDate(date){
+return date.toISOString().split('T')[0];
+}
+
+function createDates(){
+const today=new Date();
+for(let i=0;i<7;i++){
+const date=new Date(today);
+date.setDate(today.getDate()+i);
+const dateKey=formatDate(date);
+
+const button=document.createElement('button');
+button.className='date'+(i===0?' active':'');
+button.innerHTML=`
+<span>${date.toLocaleDateString('en-IN',{weekday:'short'}).toUpperCase()}</span>
+<strong>${date.getDate()}</strong>
+<span>${date.toLocaleDateString('en-IN',{month:'short'}).toUpperCase()}</span>
+`;
+button.addEventListener('click',()=>{
+document.querySelectorAll('.date').forEach(d=>d.classList.remove('active'));
+button.classList.add('active');
+selectedDate=dateKey;
+selectedTime='';
+selectedPrice=0;
+document.querySelectorAll('.slot').forEach(s=>s.classList.remove('active'));
+updateSelection();
+});
+dateContainer.appendChild(button);
+if(i===0)selectedDate=dateKey;
+}
+}
+
+function updateSelection(){
+const readable=new Date(selectedDate+'T12:00:00').toLocaleDateString('en-IN',{
+day:'numeric',month:'short',year:'numeric'
+});
+document.getElementById('selectedDate').textContent='Date: '+readable;
+
+document.getElementById('selection').textContent=
+selectedTime?selectedTime+' · '+readable:'No show selected';
+
+document.getElementById('price').textContent=
+selectedTime?'Starting ticket price: ₹'+selectedPrice:'Select a showtime to continue';
+
+document.getElementById('continueBtn').disabled=!selectedTime;
+}
+
+document.querySelectorAll('.slot').forEach(slot=>{
+slot.addEventListener('click',()=>{
+document.querySelectorAll('.slot').forEach(s=>s.classList.remove('active'));
+slot.classList.add('active');
+selectedTime=slot.dataset.time;
+selectedPrice=Number(slot.dataset.price);
+updateSelection();
+});
+});
+
+document.getElementById('continueBtn').addEventListener('click',()=>{
+if(!selectedTime||!selectedDate)return;
+
+const next=new URL('seats.html',location.href);
+next.searchParams.set('movie',movieId);
+next.searchParams.set('theatre',theatreId);
+next.searchParams.set('date',selectedDate);
+next.searchParams.set('time',selectedTime);
+next.searchParams.set('price',selectedPrice);
+
+location.href=next.toString();
+});
+
+createDates();
+updateSelection();
+</script>
+</body>
+</html>
