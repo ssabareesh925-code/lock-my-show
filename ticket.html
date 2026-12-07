@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Your Ticket | LOCK MY SHOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d7b36a;--light:#f4d99b}
+body{background:#080808;color:white;font-family:'DM Sans',sans-serif;min-height:100vh}
+header{height:75px;padding:0 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18}
+.logo{font-family:'Cinzel',serif;color:var(--light);font-size:21px;font-weight:800;text-decoration:none}
+nav{display:flex;gap:25px}
+nav a{font-size:10px;color:#aaa;text-decoration:none}
+nav a:hover{color:var(--gold)}
+main{max-width:750px;margin:auto;padding:55px 20px 80px}
+.heading{text-align:center;margin-bottom:32px}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);margin-bottom:12px}
+h1{font-family:'Cinzel',serif;font-size:clamp(27px,5vw,40px);color:var(--light)}
+.heading p{font-size:11px;color:#999;margin-top:10px}
+.success{color:#9bc69a;font-size:11px;margin-top:15px}
+.ticket{background:#f5f0e5;color:#15120d;border-radius:5px;overflow:hidden;box-shadow:0 25px 80px #0009}
+.ticket-top{padding:30px 35px;background:linear-gradient(120deg,#211810,#090909);color:white}
+.ticket-brand{font-family:'Cinzel',serif;font-size:18px;color:var(--light);font-weight:800}
+.ticket-label{font-size:9px;letter-spacing:3px;color:#b9a27c;margin-top:18px}
+.movie-title{font-family:'Cinzel',serif;font-size:27px;color:white;margin-top:8px}
+.ticket-cinema{font-size:11px;color:#c1b8a8;margin-top:8px}
+.ticket-body{padding:30px 35px}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:24px 15px}
+.detail label{display:block;color:#8d806a;font-size:9px;letter-spacing:1.5px;margin-bottom:7px}
+.detail strong{font-size:13px;color:#211c14;overflow-wrap:anywhere}
+.seat-area{border-top:1px dashed #b7aa91;border-bottom:1px dashed #b7aa91;margin-top:28px;padding:20px 0;display:flex;justify-content:space-between;gap:15px;align-items:center}
+.seat-area label{font-size:9px;color:#8d806a;letter-spacing:1px}
+.seat-area strong{font-family:'Cinzel',serif;font-size:19px;color:#211c14}
+.ticket-bottom{padding:25px 35px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.qr-wrap{text-align:center}
+#qrcode{background:white;padding:8px;width:124px;height:124px;display:flex;align-items:center;justify-content:center}
+#qrcode img,#qrcode canvas{max-width:108px;max-height:108px}
+.qr-caption{font-size:8px;letter-spacing:1px;color:#776c5b;margin-top:8px}
+.total-label{font-size:9px;letter-spacing:1px;color:#8d806a}
+.total-value{font-family:'Cinzel',serif;font-size:28px;color:#18140e;margin-top:7px}
+.booking-id{font-size:9px;color:#777;margin-top:10px;overflow-wrap:anywhere}
+.ticket-footer{background:#e9e1d0;padding:14px 35px;text-align:center;font-size:9px;color:#756b5a;letter-spacing:1px}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{border:1px solid var(--gold);padding:14px 22px;background:transparent;color:var(--light);font-size:10px;font-weight:700;letter-spacing:1px;text-decoration:none;cursor:pointer}
+.btn.primary{background:linear-gradient(135deg,#f4d99b,#b88b43);color:#090909;border:0}
+.btn:hover{filter:brightness(1.15)}
+.note{text-align:center;color:#777;font-size:10px;line-height:1.8;margin-top:25px}
+.error{text-align:center;padding:60px 20px;color:#aaa}
+.error h2{font-family:'Cinzel',serif;color:var(--light);margin-bottom:15px}
+@media(max-width:500px){
+header{padding:15px 5%}.logo{font-size:17px}nav{gap:12px}nav a{font-size:9px}
+main{padding:35px 12px 60px}
+.ticket-top,.ticket-body{padding:24px 20px}
+.ticket-bottom{padding:20px;flex-direction:column}
+.ticket-footer{padding:14px 15px}
+.movie-title{font-size:21px}
+.seat-area strong{font-size:16px}
+}
+@media print{
+body{background:white}
+header,.heading,.actions,.note{display:none!important}
+main{padding:0;max-width:none}
+.ticket{box-shadow:none;border:1px solid #ddd}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">LOCK MY SHOW</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="movies.html">MOVIES</a>
+<a href="my-bookings.html">MY BOOKINGS</a>
+</nav>
+</header>
+
+<main>
+<section class="heading">
+<div class="eyebrow">✦ YOUR CINEMA EXPERIENCE</div>
+<h1>YOUR TICKET IS READY.</h1>
+<p>One booking. One big-screen experience.</p>
+<div class="success">✓ DEMO BOOKING CONFIRMED</div>
+</section>
+
+<div id="ticketArea">
+<div class="error">Loading your ticket...</div>
+</div>
+
+<div class="actions" id="actions" style="display:none">
+<button class="btn primary" onclick="window.print()">↓ PRINT / SAVE TICKET</button>
+<a class="btn" href="my-bookings.html">MY BOOKINGS</a>
+<a class="btn" href="index.html">BACK HOME</a>
+</div>
+
+<p class="note">This is a demonstration ticket generated by LOCK MY SHOW.<br>It is not valid for entry into a real cinema.</p>
+</main>
+
+<script>
+const params=new URLSearchParams(location.search);
+const bookingId=params.get('id');
+
+let booking=null;
+
+try{
+const bookings=JSON.parse(localStorage.getItem('lmsBookings')||'[]');
+if(Array.isArray(bookings)){
+booking=bookings.find(item=>item.id===bookingId);
+}
+
+if(!booking && !bookingId){
+booking=JSON.parse(localStorage.getItem('lmsLatestBooking')||'null');
+}
+}catch(error){
+console.error('Could not read booking:',error);
+}
+
+const area=document.getElementById('ticketArea');
+
+function addDetail(label,value){
+const div=document.createElement('div');
+div.className='detail';
+
+const l=document.createElement('label');
+l.textContent=label;
+
+const v=document.createElement('strong');
+v.textContent=value||'—';
+
+div.append(l,v);
+return div;
+}
+
+if(!booking){
+area.innerHTML='<div class="error"><h2>TICKET NOT FOUND</h2><p>We could not find this booking in your browser storage.</p><br><a href="movies.html" style="color:#d7b36a">Explore movies →</a></div>';
+}else{
+
+const ticket=document.createElement('section');
+ticket.className='ticket';
+
+const top=document.createElement('div');
+top.className='ticket-top';
+
+const brand=document.createElement('div');
+brand.className='ticket-brand';
+brand.textContent='LOCK MY SHOW';
+
+const label=document.createElement('div');
+label.className='ticket-label';
+label.textContent='ADMIT ONE · DIGITAL CINEMA TICKET';
+
+const movie=document.createElement('div');
+movie.className='movie-title';
+movie.textContent=booking.movie;
+
+const cinema=document.createElement('div');
+cinema.className='ticket-cinema';
+cinema.textContent=booking.theatre;
+
+top.append(brand,label,movie,cinema);
+
+const body=document.createElement('div');
+body.className='ticket-body';
+
+const details=document.createElement('div');
+details.className='details';
+
+details.append(
+addDetail('CUSTOMER',booking.name),
+addDetail('SHOW DATE',booking.date),
+addDetail('SHOW TIME',booking.time),
+addDetail('BOOKING STATUS',booking.status),
+addDetail('MOBILE',booking.phone),
+addDetail('PAYMENT MODE',booking.payment)
+);
+
+const seatArea=document.createElement('div');
+seatArea.className='seat-area';
+
+const seatInfo=document.createElement('div');
+const seatLabel=document.createElement('label');
+seatLabel.textContent='YOUR SELECTED SEATS';
+
+const seatValue=document.createElement('strong');
+seatValue.textContent=(booking.seats||[]).join(', ');
+
+seatInfo.append(seatLabel,seatValue);
+
+const count=document.createElement('div');
+count.style.textAlign='right';
+const countLabel=document.createElement('label');
+countLabel.textContent='TICKETS';
+const countValue=document.createElement('strong');
+countValue.textContent=String((booking.seats||[]).length);
+count.append(countLabel,countValue);
+
+seatArea.append(seatInfo,count);
+
+body.append(details,seatArea);
+
+const bottom=document.createElement('div');
+bottom.className='ticket-bottom';
+
+const qrWrap=document.createElement('div');
+qrWrap.className='qr-wrap';
+
+const qr=document.createElement('div');
+qr.id='qrcode';
+
+const qrCaption=document.createElement('div');
+qrCaption.className='qr-caption';
+qrCaption.textContent='BOOKING REFERENCE';
+
+qrWrap.append(qr,qrCaption);
+
+const totalWrap=document.createElement('div');
+
+const totalLabel=document.createElement('div');
+totalLabel.className='total-label';
+totalLabel.textContent='TOTAL PAID · DEMO';
+
+const totalValue=document.createElement('div');
+totalValue.className='total-value';
+totalValue.textContent='₹'+Number(booking.total||0).toLocaleString('en-IN');
+
+const id=document.createElement('div');
+id.className='booking-id';
+id.textContent='BOOKING ID: '+booking.id;
+
+totalWrap.append(totalLabel,totalValue,id);
+
+bottom.append(qrWrap,totalWrap);
+
+const footer=document.createElement('div');
+footer.className='ticket-footer';
+footer.textContent='PLEASE ARRIVE BEFORE SHOWTIME · DEMO TICKET ONLY';
+
+ticket.append(top,body,bottom,footer);
+area.replaceChildren(ticket);
+
+if(typeof QRCode!=='undefined'){
+new QRCode(qr,{
+text:'LOCK MY SHOW | '+booking.id,
+width:108,
+height:108,
+correctLevel:QRCode.CorrectLevel.M
+});
+}else{
+qr.textContent=booking.id;
+qr.style.fontSize='10px';
+qr.style.color='#111';
+}
+
+document.getElementById('actions').style.display='flex';
+}
+</script>
+
+</body>
+</html>
