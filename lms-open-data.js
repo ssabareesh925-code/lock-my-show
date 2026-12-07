@@ -1,49 +1,142 @@
 
-/* LOCK MY SHOW — Open Data Cinema Discovery
-   Free OpenStreetMap / Overpass API integration
-*/
+/* =====================================================
+   LOCK MY SHOW — GLOBAL CINEMA DISCOVERY ENGINE
+   Geocoding: OpenStreetMap Nominatim
+   Cinema data: OpenStreetMap Overpass
+===================================================== */
 
 const LMSOpenData = (() => {
-    const OVERPASS_URLS = [
+
+    const GEOCODER =
+        "https://nominatim.openstreetmap.org/search";
+
+    const OVERPASS_SERVERS = [
         "https://overpass-api.de/api/interpreter",
-        "https://overpass.kumi.systems/api/interpreter"
+        "https://overpass.kumi.systems/api/interpreter",
+        "https://overpass.private.coffee/api/interpreter"
     ];
 
     const cache = new Map();
 
-    async function request(query) {
+    // Escape HTML before rendering
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, char => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[char]);
+    }
+
+    // Only allow safe external website links
+    function safeURL(value) {
+        try {
+            const url = new URL(value);
+            return ["https:", "http:"].includes(url.protocol)
+                ? url.href
+                : "";
+        } catch {
+            return "";
+        }
+    }
+
+    // STEP 1: Find the requested city
+    async function findCity(city) {
+
+        const url = new URL(GEOCODER);
+
+        url.searchParams.set("q", city);
+        url.searchParams.set("format", "jsonv2");
+        url.searchParams.set("limit", "1");
+        url.searchParams.set("addressdetails", "1");
+
+        const response = await fetch(url.toString());
+
+        if (!response.ok) {
+            throw new Error("City lookup service returned HTTP " +
+                response.status);
+        }
+
+        const places = await response.json();
+
+        if (!places.length) {
+            throw new Error("City not found. Try another city name.");
+        }
+
+        const place = places[0];
+
+        return {
+            name: place.display_name,
+            bbox: place.boundingbox
+        };
+    }
+
+    // STEP 2: Search cinemas within the city boundaries
+    async function fetchFromOverpass(bbox) {
+
+        const [south, north, west, east] =
+            bbox.map(Number);
+
+        const bounds = `${south},${west},${north},${east}`;
+
+        const query = `
+[out:json][timeout:60];
+(
+  node["amenity"="cinema"](${bounds});
+  way["amenity"="cinema"](${bounds});
+  relation["amenity"="cinema"](${bounds});
+);
+out center tags;
+`;
+
         let lastError;
 
-        for (const endpoint of OVERPASS_URLS) {
+        for (const server of OVERPASS_SERVERS) {
+
             try {
-                const response = await fetch(endpoint, {
+
+                const response = await fetch(server, {
                     method: "POST",
                     headers: {
-                        "Content-Type": "application/x-www-form-urlencoded"
+                        "Content-Type":
+                            "application/x-www-form-urlencoded"
                     },
                     body: "data=" + encodeURIComponent(query)
                 });
 
                 if (!response.ok) {
-                    throw new Error("OpenStreetMap service unavailable");
+                    throw new Error("Server HTTP " +
+                        response.status);
                 }
 
-                return await response.json();
+                const data = await response.json();
+
+                if (!Array.isArray(data.elements)) {
+                    throw new Error("Invalid cinema data response");
+                }
+
+                return data.elements;
+
             } catch (error) {
+                console.warn("Overpass server failed:", server, error);
                 lastError = error;
             }
         }
 
-        throw lastError || new Error("Unable to fetch cinema data");
+        throw new Error(
+            "All cinema data servers failed. " +
+            (lastError?.message || "")
+        );
     }
 
+    // STEP 3: Format cinema information
     function normalizeCinema(item) {
+
         const tags = item.tags || {};
 
-        const name = tags.name ||
-            tags.brand ||
-            tags.operator ||
-            "Unnamed Cinema";
+        const latitude = item.lat ?? item.center?.lat;
+        const longitude = item.lon ?? item.center?.lon;
 
         const address = [
             tags["addr:housenumber"],
@@ -55,22 +148,33 @@ const LMSOpenData = (() => {
 
         return {
             id: item.id,
-            name,
+            name: tags.name || tags.brand ||
+                tags.operator || "Cinema",
+
             address: address || "Address not available",
-            city: tags["addr:city"] || "",
+
             operator: tags.operator || "Independent",
-            website: tags.website || tags["contact:website"] || "",
-            phone: tags.phone || tags["contact:phone"] || "",
-            latitude: item.lat ?? item.center?.lat,
-            longitude: item.lon ?? item.center?.lon,
-            source: "OpenStreetMap",
-            map: `https://www.openstreetmap.org/${item.type}/${item.id}`
+
+            website: tags.website ||
+                tags["contact:website"] || "",
+
+            phone: tags.phone ||
+                tags["contact:phone"] || "",
+
+            latitude,
+            longitude,
+
+            map: `https://www.openstreetmap.org/${item.type}/${item.id}`,
+
+            source: "OpenStreetMap"
         };
     }
 
+    // STEP 4: Search cinemas
     async function searchCinemas(city) {
+
         if (!city || !city.trim()) {
-            throw new Error("Please enter a city name.");
+            throw new Error("Enter a city name.");
         }
 
         const key = city.trim().toLowerCase();
@@ -79,80 +183,108 @@ const LMSOpenData = (() => {
             return cache.get(key);
         }
 
-        const query = `
-[out:json][timeout:35];
-area["name"~"${city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}",i]
-["boundary"="administrative"]->.searchArea;
-(
-  node["amenity"="cinema"](area.searchArea);
-  way["amenity"="cinema"](area.searchArea);
-  relation["amenity"="cinema"](area.searchArea);
-);
-out center tags;
-`;
+        // First resolve city boundaries
+        const location = await findCity(city.trim());
 
-        const data = await request(query);
+        // Then retrieve cinema locations
+        const elements = await fetchFromOverpass(
+            location.bbox
+        );
 
-        const cinemas = (data.elements || [])
-            .map(normalizeCinema)
-            .filter(cinema => cinema.latitude && cinema.longitude)
-            .sort((a, b) => a.name.localeCompare(b.name));
+        // Remove duplicates and invalid locations
+        const unique = new Map();
+
+        elements.forEach(item => {
+
+            const cinema = normalizeCinema(item);
+
+            if (
+                cinema.latitude != null &&
+                cinema.longitude != null &&
+                cinema.name !== "Cinema"
+            ) {
+                unique.set(
+                    item.type + "-" + item.id,
+                    cinema
+                );
+            }
+        });
+
+        const cinemas = Array.from(unique.values())
+            .sort((a, b) =>
+                a.name.localeCompare(b.name)
+            );
 
         cache.set(key, cinemas);
 
         return cinemas;
     }
 
-    function escapeHTML(value) {
-        return String(value).replace(/[&<>"']/g, char => ({
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#39;"
-        })[char]);
-    }
-
+    // STEP 5: Display cinema cards
     function render(cinemas, container) {
+
         if (!container) return;
 
         if (!cinemas.length) {
+
             container.innerHTML = `
                 <div class="lms-empty">
-                    <h3>No cinemas found</h3>
-                    <p>Try another nearby city.</p>
+                    <h3>No mapped cinemas found</h3>
+                    <p>
+                        OpenStreetMap currently has no matching
+                        cinema listings for this location.
+                        Try another city.
+                    </p>
                 </div>
             `;
+
             return;
         }
 
-        container.innerHTML = cinemas.map(cinema => `
-            <article class="lms-cinema-card">
-                <div class="lms-cinema-icon">🎬</div>
-                <div class="lms-cinema-info">
-                    <h3>${escapeHTML(cinema.name)}</h3>
-                    <p>${escapeHTML(cinema.address)}</p>
-                    <small>Data: OpenStreetMap</small>
-                </div>
-                <a href="${escapeHTML(cinema.map)}"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                   View Map ↗
-                </a>
-                ${cinema.website ? `
-                    <a href="${escapeHTML(cinema.website)}"
+        container.innerHTML = cinemas.map(cinema => {
+
+            const website = safeURL(cinema.website);
+
+            return `
+                <article class="lms-cinema-card">
+
+                    <div class="lms-cinema-icon">🎬</div>
+
+                    <div class="lms-cinema-info">
+                        <h3>${escapeHTML(cinema.name)}</h3>
+
+                        <p>${escapeHTML(cinema.address)}</p>
+
+                        <small>
+                            PUBLIC DATA · OPENSTREETMAP
+                        </small>
+                    </div>
+
+                    <a href="${escapeHTML(cinema.map)}"
                        target="_blank"
                        rel="noopener noreferrer">
-                       Website ↗
-                    </a>` : ""}
-            </article>
-        `).join("");
+                       VIEW LOCATION ↗
+                    </a>
+
+                    ${website ? `
+                        <a href="${escapeHTML(website)}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                           OFFICIAL WEBSITE ↗
+                        </a>
+                    ` : ""}
+
+                </article>
+            `;
+
+        }).join("");
     }
 
     return {
         searchCinemas,
         render
     };
+
 })();
 
 window.LMSOpenData = LMSOpenData;
