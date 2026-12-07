@@ -227,7 +227,7 @@ const premiumAmount=premiumSeats.length*(basePrice+100);
 const convenienceFee=seats.length?Math.round((standardAmount+premiumAmount)*0.02):0;
 const total=standardAmount+premiumAmount+convenienceFee;
 
-document.getElementById('movie').textContent=movies[movieId]||'Featured Movie';
+document.getElementById('movie').textContent=movies[movieId]||params.get('title')||'Featured Movie';
 document.getElementById('cinema').textContent=theatres[theatreId]||'Selected Cinema';
 document.getElementById('date').textContent=date||'Not specified';
 document.getElementById('time').textContent=time||'Not specified';
@@ -266,7 +266,7 @@ email,
 phone,
 payment,
 movieId,
-movie:movies[movieId]||'Featured Movie',
+movie:movies[movieId]||params.get('title')||'Featured Movie',
 theatreId,
 theatre:theatres[theatreId]||'Selected Cinema',
 date,
