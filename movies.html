@@ -168,9 +168,55 @@ const posterThemes=['linear-gradient(145deg,#5b321f,#17100d 65%,#080808)','linea
 function trailerUrl(f){return 'https://www.youtube.com/results?search_query='+encodeURIComponent(f.title+' official trailer');}
 function bookingUrl(f){return 'theatres.html?movie='+encodeURIComponent(f.id)+'&title='+encodeURIComponent(f.title);}
 function card(f,index){const saved=watchlist.includes(f.id);return `<article class="film-card"><div class="film-poster" data-poster="${f.id}" style="background-image:${posterThemes[index%posterThemes.length]}"><img class="film-poster-img" alt="${f.title} poster" loading="lazy" style="display:none"><span class="film-status">${f.status==='Released'?'RELEASED':'UPCOMING'}</span><span class="poster-title">${f.title}</span></div><div class="film-info"><h3>${f.title}</h3><p class="film-meta">${f.industry} · ${f.language}<br>${f.genre} · ${f.year}<br>${f.date}</p><div class="film-actions"><button class="film-details" data-detail="${f.id}">DETAILS</button><a class="film-trailer" href="${trailerUrl(f)}" target="_blank" rel="noopener">▶ TRAILER</a><button class="film-watch" data-watch="${f.id}">${saved?'♥ SAVED':'♡ WATCHLIST'}</button>${f.status==='Upcoming'?`<a class="film-details" href="${bookingUrl(f)}">BOOK DEMO</a>`:''}</div></div></article>`}
-const POSTER_CACHE_KEY='lmsPosterCacheV1';
+const POSTER_CACHE_KEY='lmsPosterCacheV2';
 let posterCache={};try{posterCache=JSON.parse(localStorage.getItem(POSTER_CACHE_KEY)||'{}')}catch(e){}
-function loadFilmPosters(){document.querySelectorAll('.film-poster[data-poster]').forEach(async box=>{const film=FILMS.find(x=>x.id===box.dataset.poster);if(!film)return;const img=box.querySelector('.film-poster-img');const cached=posterCache[film.id];if(cached===null)return;if(cached){img.src=cached;img.onload=()=>img.style.display='block';img.onerror=()=>{img.style.display='none';posterCache[film.id]=null;try{localStorage.setItem(POSTER_CACHE_KEY,JSON.stringify(posterCache))}catch(e){}};return;}try{const title=film.title.replace(/\s*:\s*/g,' ').replace(/[’']/g,'');const api='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=700&titles='+encodeURIComponent(title);const res=await fetch(api);if(!res.ok)throw new Error('Poster lookup failed');const data=await res.json();const pages=data.query&&data.query.pages?Object.values(data.query.pages):[];const thumb=pages.find(p=>p.thumbnail&&p.thumbnail.source);if(thumb){posterCache[film.id]=thumb.thumbnail.source;img.src=thumb.thumbnail.source;img.onload=()=>img.style.display='block';img.onerror=()=>{img.style.display='none';};}else{posterCache[film.id]=null;}try{localStorage.setItem(POSTER_CACHE_KEY,JSON.stringify(posterCache))}catch(e){}}catch(e){/* Keep the cinematic fallback when no public thumbnail is available. */}});}
+async function findFilmThumbnail(film){
+  const api='https://en.wikipedia.org/w/api.php?';
+  const params=new URLSearchParams({action:'query',format:'json',origin:'*',redirects:'1',prop:'pageimages',piprop:'thumbnail',pithumbsize:'700',titles:film.title});
+  let response=await fetch(api+params.toString());
+  if(!response.ok)throw new Error('Wikipedia request failed');
+  let data=await response.json();
+  let pages=data.query&&data.query.pages?Object.values(data.query.pages):[];
+  let page=pages.find(p=>p.thumbnail&&p.thumbnail.source);
+  if(page)return page.thumbnail.source;
+  // Exact page lookup can miss films whose article uses a different title.
+  const searchParams=new URLSearchParams({action:'query',format:'json',origin:'*',list:'search',srsearch:film.title+' film',srlimit:'5'});
+  response=await fetch(api+searchParams.toString());
+  if(!response.ok)throw new Error('Wikipedia search failed');
+  data=await response.json();
+  const titles=(data.query&&data.query.search?data.query.search:[]).map(x=>x.title);
+  if(!titles.length)return null;
+  const imageParams=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'pageimages',piprop:'thumbnail',pithumbsize:'700',titles:titles.join('|')});
+  response=await fetch(api+imageParams.toString());
+  if(!response.ok)throw new Error('Wikipedia image lookup failed');
+  data=await response.json();
+  pages=data.query&&data.query.pages?Object.values(data.query.pages):[];
+  page=pages.find(p=>p.thumbnail&&p.thumbnail.source);
+  return page? page.thumbnail.source:null;
+}
+function loadFilmPosters(){
+  document.querySelectorAll('.film-poster[data-poster]').forEach(async box=>{
+    const film=FILMS.find(x=>x.id===box.dataset.poster);
+    if(!film)return;
+    const img=box.querySelector('.film-poster-img');
+    if(!img)return;
+    const showImage=url=>{
+      img.onload=()=>{img.style.display='block';};
+      img.onerror=()=>{img.style.display='none';delete posterCache[film.id];try{localStorage.setItem(POSTER_CACHE_KEY,JSON.stringify(posterCache));}catch(e){}};
+      img.src=url;
+      if(img.complete&&img.naturalWidth>0)img.style.display='block';
+    };
+    const cached=posterCache[film.id];
+    if(typeof cached==='string'&&cached){showImage(cached);return;}
+    try{
+      const thumbnail=await findFilmThumbnail(film);
+      if(!thumbnail)return; // Do not cache misses: a later visit can retry.
+      posterCache[film.id]=thumbnail;
+      try{localStorage.setItem(POSTER_CACHE_KEY,JSON.stringify(posterCache));}catch(e){}
+      showImage(thumbnail);
+    }catch(e){/* Keep the designed poster fallback and retry on the next visit. */}
+  });
+}
 function render(){const q=$('filmSearch').value.toLowerCase().trim(),ind=$('industryFilter').value,lang=$('languageFilter').value,year=$('yearFilter').value,status=$('statusFilter').value,genre=$('genreFilter').value;let list=FILMS.filter(f=>(!watchOnly||watchlist.includes(f.id))&&(!q||[f.title,f.cast,f.genre,f.industry,f.language].join(' ').toLowerCase().includes(q))&&(ind==='all'||f.industry===ind)&&(lang==='all'||f.language.split(' / ').includes(lang))&&(year==='all'||String(f.year)===year)&&(status==='all'||f.status===status)&&(genre==='all'||f.genre.toLowerCase().includes(genre.toLowerCase())));$('filmGrid').innerHTML=list.length?list.map(card).join(''):'<div class="film-empty">NO MOVIES MATCH THESE FILTERS.<br><small>Try changing your search or filters.</small></div>';$('filmCount').textContent=`${list.length} TITLES`;loadFilmPosters();}
 function showDetails(id){const f=FILMS.find(x=>x.id===id);if(!f)return;$('modalTitle').textContent=f.title;$('modalBody').innerHTML=`<p><strong>Release:</strong> ${f.date} (${f.year}) · ${f.status}</p><p><strong>Industry:</strong> ${f.industry}</p><p><strong>Language:</strong> ${f.language}</p><p><strong>Genre:</strong> ${f.genre}</p><p><strong>Director:</strong> ${f.director}</p><p><strong>Cast:</strong> ${f.cast}</p><p>${f.overview}</p><p style="color:#b99b65;font-size:10px">Release dates are indicative listings and may be revised by distributors.</p>`;$('modalActions').innerHTML=`<a class="film-trailer" href="${trailerUrl(f)}" target="_blank" rel="noopener">▶ WATCH TRAILER</a><a class="film-details" href="${bookingUrl(f)}">BOOK DEMO TICKETS</a>`;$('filmModal').classList.add('open');}
 $('filmGrid').addEventListener('click',e=>{const d=e.target.closest('[data-detail]'),w=e.target.closest('[data-watch]');if(d)showDetails(d.dataset.detail);if(w){const id=w.dataset.watch;watchlist=watchlist.includes(id)?watchlist.filter(x=>x!==id):[...watchlist,id];localStorage.setItem(WATCH_KEY,JSON.stringify(watchlist));render();}});
