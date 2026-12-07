@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>LOCK MY SHOW | Your Gateway to the Big Screen</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#d7b36a;
+--gold2:#f4d99b;
+--black:#080808;
+--surface:#111;
+--muted:#aaa;
+--red:#8d1428;
+}
+body{
+background:var(--black);
+color:#fff;
+font-family:'DM Sans',sans-serif;
+overflow-x:hidden;
+}
+button,a{font:inherit}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer}
+
+/* CINEMATIC INTRO */
+#intro{
+position:fixed;inset:0;z-index:1000;
+background:#030303;
+display:flex;align-items:center;
+justify-content:center;
+flex-direction:column;
+overflow:hidden;
+transition:opacity 1s,visibility 1s;
+}
+#intro.hide{opacity:0;visibility:hidden}
+.intro-light{
+position:absolute;width:2px;height:150%;
+background:linear-gradient(transparent,var(--gold),transparent);
+transform:rotate(35deg);
+filter:blur(15px);
+opacity:0;
+animation:light 2.2s ease forwards;
+}
+@keyframes light{
+0%{left:-20%;opacity:0}
+40%{opacity:.8}
+100%{left:120%;opacity:0}
+}
+.intro-content{
+text-align:center;
+z-index:2;
+opacity:0;
+transform:scale(.85);
+animation:reveal 1.6s 1s forwards;
+}
+@keyframes reveal{
+to{opacity:1;transform:scale(1)}
+}
+.intro-symbol{
+font-size:45px;color:var(--gold);
+margin-bottom:16px;
+text-shadow:0 0 35px #c99d4b;
+}
+.intro-logo{
+font-family:'Cinzel',serif;
+font-weight:800;
+font-size:clamp(35px,8vw,76px);
+letter-spacing:5px;
+color:var(--gold2);
+text-shadow:0 0 35px #b88c46;
+}
+.intro-tag{
+font-size:10px;
+letter-spacing:5px;
+color:#aaa;margin-top:18px;
+}
+.intro-line{
+height:1px;width:0;
+background:var(--gold);
+margin:25px auto;
+animation:line 1s 2s forwards;
+}
+@keyframes line{to{width:220px}}
+.enter-btn{
+background:transparent;
+border:1px solid var(--gold);
+color:var(--gold2);
+padding:14px 35px;
+letter-spacing:3px;
+font-size:11px;
+margin-top:25px;
+transition:.3s;
+}
+.enter-btn:hover{
+background:var(--gold);
+color:#000;
+box-shadow:0 0 30px #d7b36a66;
+}
+.intro-small{
+color:#666;font-size:9px;
+letter-spacing:3px;margin-top:35px;
+}
+
+/* NAVIGATION */
+header{
+height:82px;
+display:flex;align-items:center;
+justify-content:space-between;
+padding:0 7%;
+border-bottom:1px solid #ffffff12;
+position:sticky;top:0;
+z-index:100;
+background:#080808ed;
+backdrop-filter:blur(15px);
+}
+.brand{
+font-family:'Cinzel',serif;
+font-weight:800;
+font-size:23px;
+letter-spacing:1px;
+color:var(--gold2);
+}
+.brand span{color:white}
+nav{display:flex;gap:30px;align-items:center}
+nav a{
+font-size:12px;color:#bbb;
+transition:.3s;
+}
+nav a:hover{color:var(--gold)}
+.nav-btn{
+border:1px solid var(--gold);
+padding:11px 22px;
+color:var(--gold2);
+font-size:11px;
+letter-spacing:1px;
+}
+
+/* HERO */
+.hero{
+min-height:620px;
+height:calc(90vh - 82px);
+max-height:850px;
+position:relative;
+display:flex;align-items:center;
+padding:7%;
+background:
+linear-gradient(90deg,#080808 0%,#080808dc 38%,#08080833 100%),
+linear-gradient(0deg,#080808 0%,transparent 40%),
+url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?q=85&w=2000&auto=format&fit=crop') center/cover;
+}
+.hero-content{max-width:650px;position:relative;z-index:2}
+.eyebrow{
+color:var(--gold);
+font-size:10px;letter-spacing:5px;
+margin-bottom:24px;
+}
+.hero h1{
+font-family:'Cinzel',serif;
+font-size:clamp(40px,7vw,80px);
+line-height:1.1;
+margin-bottom:22px;
+}
+.hero h1 span{color:var(--gold2)}
+.hero p{
+color:#c0c0c0;
+font-size:14px;
+line-height:1.9;
+max-width:470px;
+}
+.hero-actions{
+display:flex;gap:15px;
+margin-top:35px;flex-wrap:wrap;
+}
+.primary-btn{
+background:linear-gradient(135deg,#f1d69b,#b78a43);
+color:#080808;
+padding:16px 29px;
+font-size:11px;
+font-weight:800;
+letter-spacing:1px;
+border:0;
+}
+.secondary-btn{
+border:1px solid #ffffff60;
+padding:16px 29px;
+font-size:11px;
+letter-spacing:1px;
+}
+.primary-btn:hover{filter:brightness(1.15)}
+.secondary-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* SECTIONS */
+section.content{
+padding:65px 7%;
+}
+.section-head{
+display:flex;justify-content:space-between;
+align-items:end;margin-bottom:30px;
+}
+.section-head h2{
+font-family:'Cinzel',serif;
+font-size:26px;
+}
+.section-head p{
+font-size:11px;color:#888;
+margin-top:9px;
+}
+.view-all{
+color:var(--gold);
+font-size:11px;
+letter-spacing:1px;
+}
+.movie-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:22px;
+}
+.movie-card{
+background:#111;
+border:1px solid #ffffff12;
+overflow:hidden;
+transition:.35s;
+}
+.movie-card:hover{
+transform:translateY(-8px);
+border-color:#c9a45c77;
+}
+.poster{
+height:290px;
+background:#191919 center/cover;
+position:relative;
+}
+.poster:after{
+content:'';
+position:absolute;inset:50% 0 0;
+background:linear-gradient(transparent,#000b);
+}
+.movie-info{padding:17px}
+.movie-info h3{font-size:14px;margin-bottom:8px}
+.movie-info p{font-size:10px;color:#999}
+.movie-footer{
+display:flex;justify-content:space-between;
+align-items:center;margin-top:16px;
+}
+.rating{color:var(--gold2);font-size:11px}
+.book-small{
+font-size:10px;color:var(--gold);
+border:1px solid #c9a45c66;
+padding:8px 13px;
+}
+
+/* EXPERIENCE */
+.experience{
+margin:15px 7% 70px;
+padding:55px;
+background:linear-gradient(110deg,#211710,#100e0c);
+border:1px solid #c9a45c30;
+display:flex;justify-content:space-between;
+align-items:center;gap:25px;
+}
+.experience h2{
+font-family:'Cinzel',serif;
+font-size:27px;color:var(--gold2);
+margin-bottom:12px;
+}
+.experience p{font-size:12px;color:#aaa;line-height:1.8}
+
+/* FOOTER */
+footer{
+padding:35px 7%;
+border-top:1px solid #ffffff15;
+display:flex;justify-content:space-between;
+align-items:center;gap:20px;flex-wrap:wrap;
+}
+footer p{font-size:10px;color:#777}
+.footer-brand{font-family:'Cinzel',serif;color:var(--gold2)}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+.movie-grid{grid-template-columns:repeat(2,1fr)}
+nav{gap:13px}
+header{padding:0 4%}
+nav a{font-size:10px}
+.hero{padding:7% 5%}
+}
+@media(max-width:550px){
+header{height:auto;padding:20px 5%;flex-wrap:wrap;gap:18px}
+nav{width:100%;overflow-x:auto;padding-bottom:5px}
+.nav-btn{display:none}
+.hero{min-height:570px}
+.movie-grid{gap:12px}
+.poster{height:220px}
+section.content{padding:45px 5%}
+.experience{margin:10px 5% 45px;padding:30px;display:block}
+.experience .primary-btn{margin-top:22px}
+.section-head h2{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- CINEMATIC OPENING -->
+<div id="intro">
+<div class="intro-light"></div>
+<div class="intro-content">
+<div class="intro-symbol">✦</div>
+<div class="intro-logo">LOCK MY SHOW</div>
+<div class="intro-tag">YOUR GATEWAY TO THE BIG SCREEN</div>
+<div class="intro-line"></div>
+<button class="enter-btn" onclick="enterCinema()">ENTER THE EXPERIENCE</button>
+<div class="intro-small">THE SHOW BEGINS HERE</div>
+</div>
+</div>
+
+<!-- HEADER -->
+<header>
+<a class="brand" href="index.html">LOCK <span>MY SHOW</span></a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="movies.html">MOVIES</a>
+<a href="theatres.html">THEATRES</a>
+<a href="my-bookings.html">MY BOOKINGS</a>
+</nav>
+<a class="nav-btn" href="login.html">SIGN IN</a>
+</header>
+
+<!-- HERO -->
+<main>
+<div class="hero">
+<div class="hero-content">
+<div class="eyebrow">✦ THE CINEMA EXPERIENCE REIMAGINED</div>
+<h1>EVERY SEAT.<br>EVERY STORY.<br><span>YOUR MOMENT.</span></h1>
+<p>
+Discover the movies you love. Explore spectacular cinemas.
+Choose your perfect seat and experience the magic of the big screen.
+</p>
+<div class="hero-actions">
+<a class="primary-btn" href="movies.html">EXPLORE MOVIES ↗</a>
+<a class="secondary-btn" href="theatres.html">DISCOVER THEATRES</a>
+</div>
+</div>
+</div>
+
+<!-- MOVIES -->
+<section class="content">
+<div class="section-head">
+<div>
+<h2>NOW SHOWING</h2>
+<p>Discover what's playing on the big screen.</p>
+</div>
+<a class="view-all" href="movies.html">VIEW ALL MOVIES ↗</a>
+</div>
+
+<div class="movie-grid">
+
+<div class="movie-card">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg')"></div>
+<div class="movie-info">
+<h3>Oppenheimer</h3>
+<p>Drama · Thriller</p>
+<div class="movie-footer">
+<span class="rating">★ 8.3</span>
+<a class="book-small" href="movies.html">EXPLORE</a>
+</div>
+</div>
+</div>
+
+<div class="movie-card">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg')"></div>
+<div class="movie-info">
+<h3>Dune: Part Two</h3>
+<p>Sci-Fi · Adventure</p>
+<div class="movie-footer">
+<span class="rating">★ 8.5</span>
+<a class="book-small" href="movies.html">EXPLORE</a>
+</div>
+</div>
+</div>
+
+<div class="movie-card">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/8cdWjvZQUExUUTzyp4t6EDMubfO.jpg')"></div>
+<div class="movie-info">
+<h3>Deadpool & Wolverine</h3>
+<p>Action · Comedy</p>
+<div class="movie-footer">
+<span class="rating">★ 7.6</span>
+<a class="book-small" href="movies.html">EXPLORE</a>
+</div>
+</div>
+</div>
+
+<div class="movie-card">
+<div class="poster" style="background-image:url('https://image.tmdb.org/t/p/w500/q719jXXEzOoYaps6babgKnONONX.jpg')"></div>
+<div class="movie-info">
+<h3>Spider-Man: Across the Spider-Verse</h3>
+<p>Animation · Action</p>
+<div class="movie-footer">
+<span class="rating">★ 8.6</span>
+<a class="book-small" href="movies.html">EXPLORE</a>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- EXPERIENCE BANNER -->
+<div class="experience">
+<div>
+<h2>YOUR NEXT MOVIE NIGHT STARTS HERE.</h2>
+<p>Find your movie. Pick your seats. Lock your show.<br>
+A complete cinema experience, all in one place.</p>
+</div>
+<a class="primary-btn" href="movies.html">BOOK YOUR SHOW ↗</a>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+<div class="footer-brand">LOCK MY SHOW</div>
+<p>YOUR GATEWAY TO THE BIG SCREEN.</p>
+<p>© 2026 LOCK MY SHOW. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+function enterCinema(){
+const intro=document.getElementById('intro');
+intro.classList.add('hide');
+sessionStorage.setItem('lms_intro_seen','yes');
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+if(sessionStorage.getItem('lms_intro_seen')==='yes'){
+document.getElementById('intro').classList.add('hide');
+}
+});
+</script>
+
+</body>
+</html>
