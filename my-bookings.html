@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>My Bookings | LOCK MY SHOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d7b36a;--light:#f4d99b}
+body{background:#080808;color:white;font-family:'DM Sans',sans-serif;min-height:100vh}
+header{height:75px;padding:0 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18}
+.logo{font-family:'Cinzel',serif;color:var(--light);font-size:21px;font-weight:800;text-decoration:none}
+nav{display:flex;gap:25px}
+nav a{font-size:10px;color:#aaa;text-decoration:none}
+nav a:hover{color:var(--gold)}
+.hero{padding:55px 7%;background:linear-gradient(110deg,#24180f,#080808)}
+.eyebrow{font-size:10px;letter-spacing:4px;color:var(--gold);margin-bottom:12px}
+h1{font-family:'Cinzel',serif;font-size:clamp(29px,5vw,44px);color:var(--light)}
+.hero p{font-size:11px;color:#999;margin-top:12px}
+main{max-width:1050px;margin:auto;padding:40px 5% 80px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:28px}
+.toolbar h2{font-family:'Cinzel',serif;font-size:17px;color:var(--light)}
+.search{width:min(100%,330px);background:#111;border:1px solid #333;padding:13px;color:white;outline:none;font:12px 'DM Sans',sans-serif}
+.search:focus{border-color:var(--gold)}
+.booking-list{display:grid;gap:16px}
+.booking{background:#111;border:1px solid #ffffff18;display:grid;grid-template-columns:1fr auto;gap:20px;padding:24px;align-items:center}
+.movie{font-family:'Cinzel',serif;font-size:19px;color:var(--light);margin-bottom:8px}
+.cinema{font-size:11px;color:#aaa;margin-bottom:17px}
+.meta{display:flex;flex-wrap:wrap;gap:12px 25px;font-size:10px;color:#aaa}
+.meta strong{display:block;color:white;font-size:11px;margin-top:5px}
+.booking-id{font-size:9px;color:#777;margin-top:17px;overflow-wrap:anywhere}
+.status{display:inline-block;font-size:9px;letter-spacing:1px;padding:7px 11px;border:1px solid #527c4e;color:#9bc69a;margin-bottom:14px}
+.status.cancelled{border-color:#874c4c;color:#e39a9a}
+.price{font-family:'Cinzel',serif;color:var(--light);font-size:19px;margin-bottom:15px;text-align:right}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.btn{padding:11px 14px;border:1px solid #8b713e;background:transparent;color:var(--light);font-size:9px;font-weight:700;letter-spacing:1px;cursor:pointer;text-decoration:none}
+.btn.primary{background:linear-gradient(135deg,#f4d99b,#b88b43);border:0;color:#090909}
+.btn.danger{border-color:#854747;color:#e39a9a}
+.btn:hover{filter:brightness(1.2)}
+.empty{text-align:center;border:1px dashed #444;padding:65px 20px}
+.empty h2{font-family:'Cinzel',serif;color:var(--light);font-size:22px}
+.empty p{font-size:11px;color:#999;margin:13px 0 24px}
+footer{border-top:1px solid #ffffff18;padding:25px 7%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;color:#777;font-size:10px}
+@media(max-width:650px){
+header{padding:15px 5%}.logo{font-size:17px}nav{gap:12px}nav a{font-size:9px}
+.booking{grid-template-columns:1fr}
+.price{text-align:left}
+.actions{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header>
+<a href="index.html" class="logo">LOCK MY SHOW</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="movies.html">MOVIES</a>
+<a href="theatres.html">THEATRES</a>
+<a href="login.html">ACCOUNT</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="eyebrow">✦ YOUR CINEMA HISTORY</div>
+<h1>MY BOOKINGS.</h1>
+<p>Every ticket. Every movie. All in one place.</p>
+</section>
+
+<main>
+<div class="toolbar">
+<h2>YOUR TICKETS</h2>
+<input class="search" id="search" type="search" placeholder="Search movie or booking ID...">
+</div>
+
+<div class="booking-list" id="bookingList"></div>
+</main>
+
+<footer>
+<span style="font-family:Cinzel,serif;color:#f4d99b">LOCK MY SHOW</span>
+<span>YOUR GATEWAY TO THE BIG SCREEN.</span>
+<span>© 2026 LOCK MY SHOW</span>
+</footer>
+
+<script>
+const list=document.getElementById('bookingList');
+const search=document.getElementById('search');
+
+function getBookings(){
+try{
+const data=JSON.parse(localStorage.getItem('lmsBookings')||'[]');
+return Array.isArray(data)?data:[];
+}catch(error){
+return [];
+}
+}
+
+function saveBookings(bookings){
+localStorage.setItem('lmsBookings',JSON.stringify(bookings));
+}
+
+function element(tag,className,text){
+const node=document.createElement(tag);
+if(className)node.className=className;
+if(text!==undefined)node.textContent=text;
+return node;
+}
+
+function showEmpty(){
+const empty=element('div','empty');
+empty.append(
+element('h2','', 'NO BOOKINGS YET'),
+element('p','', 'Your next cinema experience is waiting.'),
+Object.assign(element('a','btn primary','EXPLORE MOVIES →'),{href:'movies.html'})
+);
+list.replaceChildren(empty);
+}
+
+function render(){
+const bookings=getBookings().slice().reverse();
+const query=search.value.trim().toLowerCase();
+
+const filtered=bookings.filter(b=>
+String(b.movie||'').toLowerCase().includes(query)||
+String(b.id||'').toLowerCase().includes(query)
+);
+
+if(!filtered.length){
+if(!bookings.length){
+showEmpty();
+}else{
+const empty=element('div','empty');
+empty.append(
+element('h2','','NO MATCHING BOOKINGS'),
+element('p','','Try another movie name or booking ID.')
+);
+list.replaceChildren(empty);
+}
+return;
+}
+
+const fragment=document.createDocumentFragment();
+
+filtered.forEach(booking=>{
+const card=element('article','booking');
+const left=element('div','');
+const right=element('div','');
+
+const movie=element('div','movie',booking.movie||'Movie');
+const cinema=element('div','cinema',booking.theatre||'Cinema');
+
+const meta=element('div','meta');
+
+function addMeta(label,value){
+const item=element('div','');
+item.append(element('span','',label),element('strong','',value||'—'));
+meta.append(item);
+}
+
+addMeta('SHOW DATE',booking.date);
+addMeta('SHOW TIME',booking.time);
+addMeta('SEATS',(booking.seats||[]).join(', '));
+addMeta('TICKETS',String((booking.seats||[]).length));
+
+const bookingId=element('div','booking-id','BOOKING ID: '+booking.id);
+const status=element('div','status',booking.status==='Cancelled'?'CANCELLED':'CONFIRMED');
+
+if(booking.status==='Cancelled')status.classList.add('cancelled');
+
+left.append(movie,cinema,meta,bookingId);
+
+const price=element('div','price','₹'+Number(booking.total||0).toLocaleString('en-IN'));
+const buttons=element('div','actions');
+
+const ticketLink=element('a','btn primary','VIEW TICKET');
+ticketLink.href='ticket.html?id='+encodeURIComponent(booking.id);
+
+buttons.append(ticketLink);
+
+if(booking.status!=='Cancelled'){
+const cancel=element('button','btn danger','CANCEL');
+cancel.type='button';
+
+cancel.addEventListener('click',()=>{
+if(!confirm('Cancel this demo booking? This only changes its local booking status.')){
+return;
+}
+
+const all=getBookings();
+const target=all.find(b=>b.id===booking.id);
+
+if(target){
+target.status='Cancelled';
+target.cancelledAt=new Date().toISOString();
+saveBookings(all);
+
+const latest=JSON.parse(localStorage.getItem('lmsLatestBooking')||'null');
+if(latest&&latest.id===booking.id){
+latest.status='Cancelled';
+localStorage.setItem('lmsLatestBooking',JSON.stringify(latest));
+}
+render();
+}
+});
+
+buttons.append(cancel);
+}
+
+right.append(status,price,buttons);
+card.append(left,right);
+fragment.append(card);
+});
+
+list.replaceChildren(fragment);
+}
+
+search.addEventListener('input',render);
+render();
+</script>
+
+</body>
+</html>
