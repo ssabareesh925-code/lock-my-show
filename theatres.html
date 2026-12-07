@@ -3,200 +3,210 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<title>Cinemas | LOCK MY SHOW</title>
-<link rel="stylesheet" href="style.css">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Theatres | LOCK MY SHOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root {
-    --gold:#d5ad62;
-    --bg:#090909;
-    --panel:#151515;
-    --muted:#999;
-}
-body {
-    background:var(--bg);
-    color:#fff;
-    font-family:Arial,sans-serif;
-    margin:0;
-}
-.lms-hero {
-    min-height:300px;
-    padding:75px 7%;
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    background:
-    linear-gradient(90deg,rgba(0,0,0,.96),rgba(0,0,0,.45)),
-    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1800")
-    center/cover;
-}
-.lms-hero h1 {
-    font-size:clamp(38px,7vw,76px);
-    margin:12px 0;
-    letter-spacing:2px;
-}
-.lms-hero h1 span {color:var(--gold);}
-.lms-hero p {color:#ccc;max-width:550px;line-height:1.7;}
-.lms-label {
-    color:var(--gold);
-    letter-spacing:4px;
-    font-size:12px;
-    font-weight:bold;
-}
-.lms-section {padding:45px 7%;}
-.lms-search {
-    display:flex;
-    gap:12px;
-    max-width:750px;
-    margin:25px 0;
-}
-.lms-search input {
-    flex:1;
-    min-width:0;
-    background:#191919;
-    color:white;
-    border:1px solid #393939;
-    padding:17px;
-    border-radius:5px;
-    font-size:15px;
-}
-.lms-search button {
-    background:var(--gold);
-    color:#111;
-    border:0;
-    padding:0 25px;
-    border-radius:5px;
-    font-weight:bold;
-    cursor:pointer;
-}
-.lms-status {color:var(--muted);margin:20px 0;}
-.lms-grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
-    gap:18px;
-}
-.lms-cinema-card {
-    background:var(--panel);
-    border:1px solid #292929;
-    border-radius:9px;
-    padding:22px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-    transition:.25s;
-}
-.lms-cinema-card:hover {
-    border-color:var(--gold);
-    transform:translateY(-4px);
-}
-.lms-cinema-icon {font-size:30px;}
-.lms-cinema-card h3 {margin:0;font-size:19px;}
-.lms-cinema-card p {color:#aaa;line-height:1.6;font-size:14px;}
-.lms-cinema-card small {color:var(--gold);}
-.lms-cinema-card a {
-    color:var(--gold);
-    text-decoration:none;
-    font-size:13px;
-    font-weight:bold;
-}
-.lms-empty {
-    padding:35px;
-    background:#151515;
-    border:1px solid #333;
-    border-radius:8px;
-}
-.lms-empty p {color:#aaa;}
-.lms-footer {
-    border-top:1px solid #292929;
-    padding:30px 7%;
-    color:#777;
-    font-size:13px;
-}
-@media(max-width:600px) {
-    .lms-search {flex-direction:column;}
-    .lms-search button {padding:16px;}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#d7b36a;--gold2:#f4d99b}
+body{background:#080808;color:white;font-family:'DM Sans',sans-serif}
+a{text-decoration:none;color:inherit}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#090909;border-bottom:1px solid #ffffff15;position:sticky;top:0;z-index:10}
+.logo{font-family:'Cinzel',serif;font-size:22px;font-weight:800;color:var(--gold2)}
+nav{display:flex;gap:27px}
+nav a{font-size:11px;color:#aaa}
+nav a:hover,nav a.active{color:var(--gold)}
+.sign{border:1px solid var(--gold);padding:11px 20px;color:var(--gold2);font-size:11px}
+.hero{padding:75px 7%;background:linear-gradient(110deg,#17100b,#080808)}
+.eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);margin-bottom:18px}
+h1{font-family:'Cinzel',serif;font-size:clamp(36px,6vw,62px);color:var(--gold2)}
+.hero p{font-size:13px;color:#aaa;margin-top:15px}
+main{padding:45px 7% 80px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:30px}
+.search{background:#141414;border:1px solid #333;color:white;padding:15px 18px;width:min(100%,380px);outline:none}
+.search:focus{border-color:var(--gold)}
+.city{background:#141414;color:white;border:1px solid #333;padding:15px;outline:none}
+.section-title{font-family:'Cinzel',serif;font-size:23px;margin-bottom:25px;color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{background:#111;border:1px solid #ffffff15;overflow:hidden;transition:.3s}
+.card:hover{border-color:#d7b36a77;transform:translateY(-5px)}
+.image{height:220px;background-position:center;background-size:cover;position:relative}
+.image:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#111,transparent 65%)}
+.cinema-label{position:absolute;z-index:2;left:20px;bottom:18px;color:var(--gold2);font-family:'Cinzel',serif;font-size:19px}
+.info{padding:20px}
+.info h3{font-size:16px;margin-bottom:10px}
+.location{font-size:11px;color:#999;margin-bottom:15px}
+.facilities{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.facilities span{font-size:9px;padding:7px 10px;background:#202020;color:#bbb;border:1px solid #ffffff10}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-size:11px;color:var(--gold2)}
+.choose{background:linear-gradient(135deg,#f1d69b,#b78a43);color:#080808;padding:12px 18px;font-size:10px;font-weight:800}
+.choose:hover{filter:brightness(1.15)}
+.empty{display:none;grid-column:1/-1;text-align:center;padding:60px;color:#aaa}
+footer{padding:30px 7%;border-top:1px solid #ffffff15;color:#777;font-size:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px}
+@media(max-width:700px){
+header{height:auto;padding:20px 5%;flex-wrap:wrap;gap:15px}
+nav{width:100%;overflow-x:auto;gap:18px}
+.hero{padding:55px 5%}
+main{padding:35px 5%}
+.grid{grid-template-columns:1fr}
+.image{height:200px}
 }
 </style>
 </head>
 <body>
 
-<header style="padding:22px 7%;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
-    <a href="index.html" style="font-size:23px;font-weight:900;color:white;text-decoration:none;letter-spacing:2px;">
-        LOCK <span style="color:#d5ad62;">MY SHOW</span>
-    </a>
-    <nav style="display:flex;gap:20px;flex-wrap:wrap;">
-        <a href="index.html" style="color:#ccc;text-decoration:none;">Home</a>
-        <a href="movies.html" style="color:#ccc;text-decoration:none;">Movies</a>
-        <a href="theatres.html" style="color:#d5ad62;text-decoration:none;">Cinemas</a>
-        <a href="my-bookings.html" style="color:#ccc;text-decoration:none;">My Bookings</a>
-    </nav>
+<header>
+<a href="index.html" class="logo">LOCK MY SHOW</a>
+<nav>
+<a href="index.html">HOME</a>
+<a href="movies.html">MOVIES</a>
+<a href="theatres.html" class="active">THEATRES</a>
+<a href="my-bookings.html">MY BOOKINGS</a>
+</nav>
+<a href="login.html" class="sign">SIGN IN</a>
 </header>
 
-<section class="lms-hero">
-    <div class="lms-label">THE CINEMA DIRECTORY</div>
-    <h1>FIND YOUR <span>SCREEN.</span></h1>
-    <p>Discover cinemas around India and beyond. Explore nearby theatres using publicly available community-mapped location data.</p>
+<section class="hero">
+<div class="eyebrow">✦ FIND YOUR CINEMA</div>
+<h1>THEATRES NEAR YOU.</h1>
+<p>Discover extraordinary screens and find the perfect place for your next movie night.</p>
 </section>
 
-<section class="lms-section">
-    <div class="lms-label">EXPLORE THEATRES</div>
-    <h2 style="font-size:30px;">Discover Cinemas Near You</h2>
-    <p style="color:#999;line-height:1.6;">Search a city to discover mapped cinema locations.</p>
+<main>
+<div class="toolbar">
+<input class="search" id="search" type="search" placeholder="Search cinema or city...">
+<select class="city" id="city">
+<option value="all">All locations</option>
+<option value="coimbatore">Coimbatore</option>
+<option value="chennai">Chennai</option>
+<option value="bangalore">Bangalore</option>
+<option value="thanjavur">Thanjavur</option>
+</select>
+</div>
 
-    <form class="lms-search" id="cinemaSearch">
-        <input id="cityInput" type="text" placeholder="Enter city — e.g. Coimbatore, Mumbai, London" value="Coimbatore" required>
-        <button type="submit">SEARCH CINEMAS</button>
-    </form>
+<h2 class="section-title">FEATURED CINEMAS</h2>
 
-    <div id="status" class="lms-status">Ready to discover cinemas.</div>
-    <div id="cinemaResults" class="lms-grid"></div>
-</section>
+<div class="grid" id="grid">
 
-<footer class="lms-footer">
-    <strong style="color:#d5ad62;">LOCK MY SHOW</strong>
-    <p>Cinema discovery powered by OpenStreetMap public data.</p>
-    <p>Community-mapped information may be incomplete or outdated. Always verify details with the cinema.</p>
-    <p>© 2026 LOCK MY SHOW · Demo platform</p>
+<div class="card" data-name="inox brookefields coimbatore" data-city="coimbatore">
+<div class="image" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1000')">
+<div class="cinema-label">INOX · BROOKEFIELDS</div>
+</div>
+<div class="info">
+<h3>INOX - Brookefields</h3>
+<p class="location">Brookefields Mall, Coimbatore, Tamil Nadu</p>
+<div class="facilities"><span>4K SCREEN</span><span>DOLBY AUDIO</span><span>FOOD COURT</span><span>ONLINE BOOKING</span></div>
+<div class="bottom"><span class="price">Premium cinema experience</span><a class="choose" href="showtimes.html?theatre=inox-brookefields">SELECT CINEMA ↗</a></div>
+</div>
+</div>
+
+<div class="card" data-name="pvr prozone mall coimbatore" data-city="coimbatore">
+<div class="image" style="background-image:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1000')">
+<div class="cinema-label">PVR · PROZONE</div>
+</div>
+<div class="info">
+<h3>PVR - Prozone Mall</h3>
+<p class="location">Prozone Mall, Coimbatore, Tamil Nadu</p>
+<div class="facilities"><span>PREMIUM SCREEN</span><span>RECLINER</span><span>DIGITAL SOUND</span></div>
+<div class="bottom"><span class="price">Premium cinema experience</span><a class="choose" href="showtimes.html?theatre=pvr-prozone">SELECT CINEMA ↗</a></div>
+</div>
+</div>
+
+<div class="card" data-name="sathyam cinemas chennai" data-city="chennai">
+<div class="image" style="background-image:url('https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=1000')">
+<div class="cinema-label">SATHYAM CINEMAS</div>
+</div>
+<div class="info">
+<h3>Sathyam Cinemas</h3>
+<p class="location">Royapettah, Chennai, Tamil Nadu</p>
+<div class="facilities"><span>PREMIUM SCREENS</span><span>DIGITAL SOUND</span><span>FOOD</span></div>
+<div class="bottom"><span class="price">Premium cinema experience</span><a class="choose" href="showtimes.html?theatre=sathyam">SELECT CINEMA ↗</a></div>
+</div>
+</div>
+
+<div class="card" data-name="pvr vr mall chennai" data-city="chennai">
+<div class="image" style="background-image:url('https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=1000')">
+<div class="cinema-label">PVR · VR CHENNAI</div>
+</div>
+<div class="info">
+<h3>PVR - VR Chennai</h3>
+<p class="location">Anna Nagar, Chennai, Tamil Nadu</p>
+<div class="facilities"><span>PREMIUM SCREENS</span><span>RECLINER</span><span>FOOD COURT</span></div>
+<div class="bottom"><span class="price">Premium cinema experience</span><a class="choose" href="showtimes.html?theatre=pvr-vr">SELECT CINEMA ↗</a></div>
+</div>
+</div>
+
+<div class="card" data-name="pvr orion mall bangalore" data-city="bangalore">
+<div class="image" style="background-image:url('https://images.unsplash.com/photo-1505685296765-3a2736de412f?w=1000')">
+<div class="cinema-label">PVR · ORION MALL</div>
+</div>
+<div class="info">
+<h3>PVR - Orion Mall</h3>
+<p class="location">Rajajinagar, Bengaluru, Karnataka</p>
+<div class="facilities"><span>PREMIUM SCREENS</span><span>DOLBY</span><span>RECLINER</span></div>
+<div class="bottom"><span class="price">Premium cinema experience</span><a class="choose" href="showtimes.html?theatre=pvr-orion">SELECT CINEMA ↗</a></div>
+</div>
+</div>
+
+<div class="card" data-name="local cinema thanjavur" data-city="thanjavur">
+<div class="image" style="background-image:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1000')">
+<div class="cinema-label">CITY CINEMA</div>
+</div>
+<div class="info">
+<h3>City Cinema - Demo</h3>
+<p class="location">Thanjavur, Tamil Nadu</p>
+<div class="facilities"><span>STANDARD SCREEN</span><span>ONLINE DEMO</span></div>
+<div class="bottom"><span class="price">Demonstration venue</span><a class="choose" href="showtimes.html?theatre=city-cinema">SELECT CINEMA ↗</a></div>
+</div>
+</div>
+
+<div class="empty" id="empty">NO CINEMAS FOUND. TRY ANOTHER SEARCH.</div>
+</div>
+</main>
+
+<footer>
+<span style="font-family:Cinzel,serif;color:#f4d99b">LOCK MY SHOW</span>
+<span>YOUR GATEWAY TO THE BIG SCREEN.</span>
+<span>© 2026 LOCK MY SHOW</span>
 </footer>
 
-<script src="lms-open-data.js"></script>
 <script>
-const form = document.getElementById("cinemaSearch");
-const cityInput = document.getElementById("cityInput");
-const results = document.getElementById("cinemaResults");
-const statusBox = document.getElementById("status");
+const search=document.getElementById('search');
+const city=document.getElementById('city');
+const cards=[...document.querySelectorAll('.card')];
+const empty=document.getElementById('empty');
 
-form.addEventListener("submit", async function(event) {
-    event.preventDefault();
+function filterCinemas(){
+const query=search.value.toLowerCase().trim();
+const location=city.value;
+let count=0;
 
-    const city = cityInput.value.trim();
-    if (!city) return;
-
-    statusBox.textContent = "Searching cinema locations...";
-    results.innerHTML = "";
-
-    try {
-        const cinemas = await LMSOpenData.searchCinemas(city);
-
-        statusBox.textContent =
-            cinemas.length + " cinema location(s) found for " + city + ".";
-
-        LMSOpenData.render(cinemas, results);
-    } catch(error) {
-        statusBox.textContent = "Unable to retrieve cinema data. Please try again later.";
-        results.innerHTML = `
-            <div class="lms-empty">
-                <h3>Connection unavailable</h3>
-                <p>The public mapping service may be busy. Please try again shortly.</p>
-            </div>
-        `;
-        console.error(error);
-    }
+cards.forEach(card=>{
+const name=card.dataset.name;
+const matchName=name.includes(query);
+const matchCity=location==='all'||card.dataset.city===location;
+const visible=matchName&&matchCity;
+card.style.display=visible?'':'none';
+if(visible)count++;
 });
+empty.style.display=count?'none':'block';
+}
+search.addEventListener('input',filterCinemas);
+city.addEventListener('change',filterCinemas);
 
-form.dispatchEvent(new Event("submit", {cancelable:true}));
+// Preserve selected movie while moving to showtimes
+const params=new URLSearchParams(location.search);
+const movie=params.get('movie');
+
+document.querySelectorAll('.choose').forEach(link=>{
+if(movie){
+const url=new URL(link.href);
+url.searchParams.set('movie',movie);
+link.href=url.toString();
+}
+});
 </script>
-
 </body>
 </html>
